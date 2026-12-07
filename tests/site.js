@@ -358,6 +358,30 @@ check('a description with quotes is attribute-safe', fp.includes('content="One &
   for (const d of dirs) fs.rmSync(d, { recursive: true, force: true });
 }
 
+// ---------- fenced blocks in columns render as tables (2026-12-07) ----------
+{
+  const R0 = makeRenderer({});
+  const html = md => R0.renderBody(md);
+  const fence = lines => '```\n' + lines.join('\n') + '\n```';
+  let h = html(fence(['Control           Stops                 Unit', 'Rate limits       floods, scraping      requests per minute', 'Token limits      very long prompts     input tokens']));
+  check('tables: a column-aligned block becomes a table with a header row', /<table class="cs-table md-table"><thead><tr><th>Control<\/th><th>Stops<\/th><th>Unit<\/th>/.test(h) && !/<pre>/.test(h) && (h.match(/<tr>/g) || []).length === 3, h);
+  h = html(fence(['symptom              likely cause                  first check', 'no power             outlet, cord, dead supply, front panel switch   lamp in the outlet']));
+  check('tables: a last column pushed right by a long cell still lands in the last column', /<td>lamp in the outlet<\/td><\/tr>/.test(h) && /<td>outlet, cord, dead supply, front panel switch<\/td>/.test(h), h);
+  h = html(fence(['Control                      What it does', 'Data anonymization           removes identity so records cannot be', '                             tied to a person']));
+  check('tables: a line with an empty first column continues the row above', /<td>removes identity so records cannot be tied to a person<\/td>/.test(h) && (h.match(/<tr>/g) || []).length === 2, h);
+  h = html(fence(['                 TCP                  UDP', 'connection       yes                  no']));
+  check('tables: an indented header gives an empty first header cell', /<thead><tr><th><\/th><th>TCP<\/th><th>UDP<\/th><\/tr><\/thead>/.test(h), h);
+  h = html(fence(['IPv4 address     192.168.10.57', 'subnet mask      255.255.255.0']));
+  check('tables: a key and value list has no header row', /md-table"><tbody>/.test(h) && !/<thead>/.test(h) && (h.match(/<tr>/g) || []).length === 2, h);
+  h = html(fence(['User --> App --> Gateway', '          |        |', '      Retrieved docs  Tools']));
+  check('tables: a diagram stays preformatted', /^<pre>/.test(h) && !/<table/.test(h), h);
+  h = html(fence(['a    b', 'c    d    e']));
+  check('tables: a line with more runs than the header has columns stays preformatted', /^<pre>/.test(h), h);
+  h = html(fence(['one line only']));
+  check('tables: a single line stays preformatted', /^<pre>/.test(h), h);
+  h = html(fence(['Name      Value', '<b>x</b>  **bold**']));
+  check('tables: cells are escaped and literal, so ** in a cell stays ** (a masked card number)', /&lt;b&gt;x&lt;\/b&gt;/.test(h) && /<td>\*\*bold\*\*<\/td>/.test(h) && !/<strong>/.test(h), h);
+}
 fs.rmSync(out, { recursive: true, force: true }); fs.rmSync(out2, { recursive: true, force: true });
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASS');
 process.exit(fails.length ? 1 : 0);
