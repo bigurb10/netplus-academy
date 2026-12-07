@@ -127,15 +127,15 @@ function run(token) {
     check('the BMET card title names the CABT', d.querySelector('#start .card h3 a').textContent.trim() === 'BMET Academy (CABT)', d.querySelector('#start .card h3 a').textContent.trim());
     check('CBET, CRES, and CHTM sit under AAMI certifications', under('aami').join(',') === 'cbet/,cres/,chtm/', under('aami').join(','));
     check('CIIP sits under Imaging informatics', under('informatics').join(',') === 'ciip/', under('informatics').join(','));
-    check('the four CompTIA courses sit under CompTIA certifications', under('comptia').join(',') === 'netplus/,secplus/,aplus1/,aplus2/', under('comptia').join(','));
+    check('the five CompTIA courses sit under CompTIA certifications', under('comptia').join(',') === 'netplus/,secplus/,secai/,aplus1/,aplus2/', under('comptia').join(','));
     check('INST1 sits under BICSI certifications', under('bicsi').join(',') === 'inst1/', under('bicsi').join(','));
     check('ServiceForge sits under Tools for technicians', under('tools').join(',') === 'serviceforge/', under('tools').join(','));
     const cards = [...d.querySelectorAll('main .card')].filter(c => c.querySelector('h3 a') && !/serviceforge\//.test(c.querySelector('h3 a').getAttribute('href')));
-    check('every course card links its practice test', cards.length === 10 && cards.every(c => { const id = c.querySelector('h3 a').getAttribute('href'); return !!c.querySelector(`.links a[href="${id}practice-test/"]`); }), cards.map(c => c.querySelector('h3 a').getAttribute('href')).join(','));
+    check('every course card links its practice test', cards.length === 11 && cards.every(c => { const id = c.querySelector('h3 a').getAttribute('href'); return !!c.querySelector(`.links a[href="${id}practice-test/"]`); }), cards.map(c => c.querySelector('h3 a').getAttribute('href')).join(','));
     check('every category has a one-line lede', [...d.querySelectorAll('main section.cat')].every(s => s.querySelector('p.cat-lede') && s.querySelector('p.cat-lede').textContent.trim().length > 20));
     check('How every course works is still on the page', /How every course works/.test(d.querySelector('main').textContent));
     check('the catalog header links the guides', !!d.querySelector('header .top-links a[href="/guides/"]'));
-    const pbqCards = ['netplus/', 'secplus/', 'aplus1/', 'aplus2/'];
+    const pbqCards = ['netplus/', 'secplus/', 'secai/', 'aplus1/', 'aplus2/'];
     check('every CompTIA card links its PBQ page', pbqCards.every(id => !!d.querySelector(`.card .links a[href="${id}pbq/"]`)), pbqCards.filter(id => !d.querySelector(`.card .links a[href="${id}pbq/"]`)).join(','));
     const comptia = new Set(under('comptia'));
     check('no non-CompTIA card links a PBQ page', cards.filter(c => !comptia.has(c.querySelector('h3 a').getAttribute('href'))).every(c => !c.querySelector('.links a[href$="pbq/"]')));

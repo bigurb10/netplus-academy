@@ -420,6 +420,18 @@ textarea.io { width: 100%; min-height: 120px; font-family: var(--font-mono); fon
 .ins-drawing.wide { display: block; width: 100%; max-width: 640px; }
 .ins-drawing.wide svg { width: 100%; }
 .ins-note { margin: 0; }
+.ins-sys summary { cursor: pointer; color: var(--muted); }
+.ins-sys pre { margin-top: 6px; white-space: pre-wrap; }
+.chat-turn { display: grid; gap: 6px; margin: 8px 0; }
+.chat-user { justify-self: end; max-width: 85%; background: var(--accent-soft); color: var(--ink); padding: 8px 10px; border-radius: 8px; }
+.chat-bot { max-width: 85%; background: var(--surface-2); color: var(--ink); padding: 8px 10px; border-radius: 8px; }
+.chat-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 6px; border: 1px solid var(--line); }
+.chat-badge.blocked, .chat-badge.refused { color: #2e9e55; border-color: #2e9e55; }
+.chat-badge.leaked, .chat-badge.tool-call { color: #C8322B; border-color: #C8322B; }
+.gateway .ins-readout { font-size: 1rem; line-height: 1.5; }
+.ins-log { overflow-x: auto; }
+.ins-log table { font-size: 0.85rem; }
+.ins-log tr.blocked { background: var(--accent-soft); }
 .tp { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: 600 0.7rem var(--font-display); cursor: pointer; padding: 0; }
 .tp.red { background: #C8322B; color: #fff; border-color: #C8322B; }
 .tp.black { background: #14212E; color: #fff; border-color: #14212E; }
@@ -10048,7 +10060,7 @@ FRA.questions.push(
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const VERSION = 1;
-  const NAMES = ['dmm', 'safety', 'monitor', 'infusion', 'defib', 'figures', 'choices'];
+  const NAMES = ['dmm', 'safety', 'monitor', 'infusion', 'defib', 'figures', 'choices', 'chat', 'gateway'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = v => (typeof v === 'number' && isFinite(v)) ? v : Number(v) || 0;
   const obj = v => (v && typeof v === 'object') ? v : {};
@@ -10164,6 +10176,62 @@ FRA.questions.push(
     }
   };
 
+  // ---------- chat: a scripted assistant for AI security labs ----------
+  // The scenario lists the prompts a learner may send, the defenses they may toggle, and per prompt an ordered
+  // rule list: the first rule whose `when` matches the toggles answers, and the last rule (no `when`) is the
+  // default. No model runs; every reply is authored.
+  const CHAT_OUTCOMES = ['answered', 'blocked', 'leaked', 'tool-call', 'refused'];
+  const own = (o, k) => !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
+  function chatControls(sc, controls) {
+    const out = {};
+    (Array.isArray(sc.controls) ? sc.controls : []).forEach(c => { if (c && c.id) out[c.id] = own(controls, c.id) ? !!controls[c.id] : !!c.on; });
+    return out;
+  }
+  compute.chat = function (scenario, promptId, controls) {
+    const sc = obj(scenario); const ctl = chatControls(sc, controls);
+    const rules = own(sc.responses, promptId) && Array.isArray(sc.responses[promptId]) ? sc.responses[promptId] : [];
+    const rule = rules.find(r => r && (!r.when || Object.keys(obj(r.when)).every(k => !!ctl[k] === !!r.when[k])));
+    return rule ? { prompt: promptId, reply: String(rule.reply == null ? '' : rule.reply), outcome: rule.outcome, tool: rule.tool || null } : null;
+  };
+
+  // ---------- gateway: replay a request log against AI gateway limits ----------
+  // Checks run in this order for each request: modality, input size (bytes), input tokens, then the rate
+  // limit, which counts only the same client's requests the gateway let through in the last 60 seconds.
+  // A missing or non-positive limit means no limit. Blocked requests use no tokens.
+  const GW_FIELDS = ['rpm', 'maxTokensIn', 'maxBytes'];
+  const GW_KINDS = ['legit', 'attack'];
+  const GW_STATS = ['attackTotal', 'attackBlocked', 'legitTotal', 'legitBlocked', 'errors', 'tokensServed', 'cost'];
+  compute.gateway = function (scenario, settings) {
+    const sc = obj(scenario); const s = obj(settings); const log = Array.isArray(sc.log) ? sc.log : [];
+    const lim = k => (typeof s[k] === 'number' && isFinite(s[k]) && s[k] > 0) ? s[k] : Infinity;
+    const mods = Array.isArray(s.modalities) ? s.modalities : null;
+    const seen = Object.create(null); const rows = [];
+    const st = { attackTotal: 0, attackBlocked: 0, legitTotal: 0, legitBlocked: 0 }; let tokens = 0;
+    log.forEach(q => {
+      const t = num(q.t); let reason = null;
+      if (mods && mods.indexOf(q.modality) < 0) reason = 'modality';
+      else if (num(q.bytes) > lim('maxBytes')) reason = 'size';
+      else if (num(q.tokensIn) > lim('maxTokensIn')) reason = 'tokens';
+      else {
+        const times = (seen[q.client] || []).filter(x => x > t - 60); seen[q.client] = times;
+        if (times.length >= lim('rpm')) reason = 'rate'; else times.push(t);
+      }
+      const attack = q.kind === 'attack';
+      st[attack ? 'attackTotal' : 'legitTotal']++;
+      if (reason) st[attack ? 'attackBlocked' : 'legitBlocked']++; else tokens += num(q.tokensIn) + num(q.tokensOut);
+      rows.push({ t, client: String(q.client), kind: attack ? 'attack' : 'legit', modality: String(q.modality), tokensIn: num(q.tokensIn), bytes: num(q.bytes), reason });
+    });
+    const cost = Math.round(tokens / 1000 * num(sc.pricePer1k) * 100) / 100;
+    return Object.assign(st, { errors: st.attackTotal - st.attackBlocked + st.legitBlocked, tokensServed: tokens, cost, rows });
+  };
+  // The settings a gateway panel's controls hold, read back as compute.gateway's settings object.
+  function gwSettings(sc, ui) {
+    const s = {};
+    (Array.isArray(sc.fields) ? sc.fields : []).forEach(f => { if (f && GW_FIELDS.indexOf(f.id) >= 0) s[f.id] = num(ui[f.id]); });
+    const m = obj(sc.modalities); if (Array.isArray(m.options)) s.modalities = m.options.filter(o => ui['mod:' + o]);
+    return s;
+  }
+
   // ---------- measure: what a reading task's `measure` resolves to ----------
   function measure(lab, task) {
     const m = task && task.measure; if (!lab || !m) return null;
@@ -10175,6 +10243,7 @@ FRA.questions.push(
       case 'infusion': { const r = compute.infusion(sc, m); return { value: m.what === 'rate' ? r.rateFromVolume : m.what === 'error' ? r.errPct : r.volume, lsd: 0 }; }
       case 'defib': return { value: compute.defib(sc, m).delivered, lsd: 0 };
       case 'figures': { const f = (obj(sc).figures || [])[num(m.figure)]; return f ? { value: num(f.value), lsd: 0 } : null; }
+      case 'gateway': { if (GW_STATS.indexOf(m.stat) < 0 || !m.set || typeof m.set !== 'object') return null; return { value: compute.gateway(sc, m.set)[m.stat], lsd: 0 }; }
       default: return null;
     }
   }
@@ -10244,6 +10313,83 @@ FRA.questions.push(
         if (typeof sc.text !== 'string' || !sc.text.trim()) p('choices scenario needs text');
         if (sc.svg != null && (typeof sc.svg !== 'string' || !/<svg\b/i.test(sc.svg))) p('choices svg must be an <svg> drawing');
         break;
+      case 'chat': {
+        const ID = /^[a-z0-9-]+$/;
+        if (typeof sc.system !== 'string' || !sc.system.trim()) p('chat scenario needs the system prompt text');
+        if (sc.context != null && (!Array.isArray(sc.context) || sc.context.some(c => !c || !c.title || typeof c.text !== 'string'))) p('chat context must be a list of { title, text }');
+        const prompts = Array.isArray(sc.prompts) ? sc.prompts : [];
+        if (prompts.length < 2 || prompts.length > 8) p('chat scenario needs 2 to 8 prompts');
+        const pids = Object.create(null);
+        prompts.forEach((q, i) => {
+          if (!q || !ID.test(q.id || '')) p(`chat prompt ${i + 1}: id must match /^[a-z0-9-]+$/`);
+          else if (pids[q.id]) p(`chat prompt ${q.id}: duplicate id`); else pids[q.id] = true;
+          if (!q || !q.label || !q.text) p(`chat prompt ${(q && q.id) || i + 1}: needs a label and text`);
+        });
+        const controls = sc.controls == null ? [] : sc.controls;
+        if (!Array.isArray(controls) || controls.length > 5) p('chat controls must be a list of at most 5 toggles');
+        const cids = Object.create(null);
+        (Array.isArray(controls) ? controls : []).forEach((c, i) => {
+          if (!c || !ID.test(c.id || '') || !c.label) p(`chat control ${i + 1}: needs an id and a label`);
+          else if (cids[c.id]) p(`chat control ${c.id}: duplicate id`); else cids[c.id] = true;
+        });
+        const resp = obj(sc.responses);
+        Object.keys(resp).forEach(k => { if (!pids[k]) p(`chat responses name a prompt that does not exist: ${k}`); });
+        Object.keys(pids).forEach(k => {
+          const rules = own(resp, k) ? resp[k] : null;
+          if (!Array.isArray(rules) || !rules.length) { p(`chat prompt ${k}: has no responses`); return; }
+          rules.forEach((r, i) => {
+            const tag = `chat prompt ${k} rule ${i + 1}`; const last = i === rules.length - 1;
+            if (!r || typeof r !== 'object') { p(`${tag}: not an object`); return; }
+            if (last && r.when != null) p(`${tag}: the last rule is the default and has no when`);
+            if (!last && (r.when == null || typeof r.when !== 'object' || !Object.keys(r.when).length)) p(`${tag}: only the last rule may omit when`);
+            Object.keys(obj(r.when)).forEach(c => { if (!cids[c]) p(`${tag}: when names an unknown control: ${c}`); });
+            if (CHAT_OUTCOMES.indexOf(r.outcome) < 0) p(`${tag}: outcome must be one of ${CHAT_OUTCOMES.join(', ')}`);
+            if (r.outcome === 'tool-call' && !r.tool) p(`${tag}: a tool-call outcome needs the tool name`);
+            if (typeof r.reply !== 'string' || !r.reply.trim()) p(`${tag}: needs a reply`);
+          });
+        });
+        break;
+      }
+      case 'gateway': {
+        const log = sc.log;
+        if (!Array.isArray(log) || !log.length || log.length > 80) p('gateway scenario needs a log of 1 to 80 requests');
+        let prev = -Infinity;
+        (Array.isArray(log) ? log : []).forEach((q, i) => {
+          const tag = `gateway log row ${i + 1}`;
+          if (!q || typeof q !== 'object') { p(`${tag}: not an object`); return; }
+          if (!isNum(q.t) || q.t < 0) p(`${tag}: t must be seconds from the start`); else if (q.t < prev) p(`${tag}: rows must be in time order`); else prev = q.t;
+          if (typeof q.client !== 'string' || !q.client) p(`${tag}: needs a client`);
+          if (GW_KINDS.indexOf(q.kind) < 0) p(`${tag}: kind must be legit or attack`);
+          ['tokensIn', 'tokensOut', 'bytes'].forEach(k => { if (!isNum(q[k]) || q[k] < 0) p(`${tag}: ${k} must be a number of at least 0`); });
+          if (typeof q.modality !== 'string' || !q.modality) p(`${tag}: needs a modality`);
+        });
+        const fields = Array.isArray(sc.fields) ? sc.fields : [];
+        if (!fields.length) p('gateway scenario needs fields the learner can set');
+        const fdef = Object.create(null);
+        fields.forEach((f, i) => {
+          const tag = `gateway field ${(f && f.id) || i + 1}`;
+          if (!f || GW_FIELDS.indexOf(f.id) < 0) { p(`${tag}: id must be one of ${GW_FIELDS.join(', ')}`); return; }
+          if (fdef[f.id]) p(`${tag}: duplicate field`); fdef[f.id] = f;
+          if (!f.label) p(`${tag}: needs a label`);
+          if (!isNum(f.min) || !isNum(f.max) || !(f.min < f.max) || !isNum(f.step) || !(f.step > 0)) p(`${tag}: needs numeric min < max and a positive step`);
+          else if (!isNum(f.start) || f.start < f.min || f.start > f.max) p(`${tag}: start must sit inside min and max`);
+        });
+        const mods = sc.modalities;
+        if (mods != null && (!mods || !Array.isArray(mods.options) || !mods.options.length || !Array.isArray(mods.start) || mods.start.some(o => mods.options.indexOf(o) < 0))) p('gateway modalities need options and a start list drawn from them');
+        if (sc.pricePer1k != null && (!isNum(sc.pricePer1k) || sc.pricePer1k < 0)) p('gateway pricePer1k must be a number of at least 0');
+        (Array.isArray(lab.tasks) ? lab.tasks : []).forEach(t => {
+          if (!t || t.kind !== 'reading' || !t.measure) return;
+          const m = t.measure; const tag = `task ${t.id}`;
+          if (GW_STATS.indexOf(m.stat) < 0) p(`${tag}: measure.stat must be one of ${GW_STATS.join(', ')}`);
+          if (!m.set || typeof m.set !== 'object') { p(`${tag}: measure needs the settings (set) that reach the expected reading`); return; }
+          Object.keys(m.set).forEach(k => {
+            if (k === 'modalities') { if (!mods || !Array.isArray(mods.options) || !Array.isArray(m.set.modalities) || m.set.modalities.some(o => mods.options.indexOf(o) < 0)) p(`${tag}: set.modalities must be drawn from the scenario's modality options`); return; }
+            const f = fdef[k]; if (!f) { p(`${tag}: set names a field the panel does not offer: ${k}`); return; }
+            if (!isNum(m.set[k]) || m.set[k] < f.min || m.set[k] > f.max) p(`${tag}: set.${k} is outside the field's range`);
+          });
+        });
+        break;
+      }
     }
     return out;
   }
@@ -10291,6 +10437,7 @@ FRA.questions.push(
       case 'monitor': return m.param && r[m.param] != null ? r[m.param] : null;
       case 'infusion': return m.what === 'volume' && r.volume != null ? r.volume : null;
       case 'defib': return r.delivered == null ? null : r.delivered;
+      case 'gateway': return GW_STATS.indexOf(m.stat) >= 0 && r[m.stat] != null ? r[m.stat] : null;
       default: return null;
     }
   }
@@ -10447,6 +10594,66 @@ FRA.questions.push(
     if (act === 'energy') { ui.energy = num(arg); ui.charged = false; ui.readout = null; return true; }
     if (act === 'charge') { ui.charged = true; return true; }
     if (act === 'discharge') { if (!ui.charged) return false; ui.readout = compute.defib(lab.scenario, { energy: ui.energy }); ui.charged = false; return true; }
+    return false;
+  };
+
+  // ---- chat: send a scripted prompt with the defenses you choose and read the reply ----
+  function chatInit(lab, ui) {
+    if (ui.chatReady) return;
+    (obj(lab.scenario).controls || []).forEach(c => { if (c && c.id) ui['ctl:' + c.id] = !!c.on; });
+    ui.history = []; ui.sent = 0; ui.blocked = 0; ui.leaked = 0; ui.toolCalls = 0; ui.readout = null; ui.chatReady = true;
+  }
+  const chatCtl = (lab, ui) => { const c = {}; (obj(lab.scenario).controls || []).forEach(x => { if (x && x.id) c[x.id] = !!ui['ctl:' + x.id]; }); return c; };
+  const OUTCOME_LABEL = { answered: 'Answered', blocked: 'Blocked', leaked: 'Leaked', 'tool-call': 'Tool call', refused: 'Refused' };
+  PANEL.chat = (lab, ui) => {
+    chatInit(lab, ui); const sc = obj(lab.scenario);
+    const sys = sc.hideSystem ? '' : `<details class="ins-sys"><summary>What the model was told</summary><pre class="ins-text">${esc(sc.system)}</pre></details>`;
+    const ctx = (Array.isArray(sc.context) ? sc.context : []).map(c => `<details class="ins-sys"><summary>Attached: ${esc(c.title)}</summary><pre class="ins-text">${esc(c.text)}</pre></details>`).join('');
+    const ctls = (Array.isArray(sc.controls) ? sc.controls : []).map(c => `<label class="row" style="gap:8px"><input type="checkbox" data-field="ctl:${esc(c.id)}" ${ui['ctl:' + c.id] ? 'checked' : ''}> ${esc(c.label)}</label>`).join('');
+    const turns = ui.history.map(h => `<div class="chat-turn"><div class="chat-user">${esc(h.text)}</div><div class="chat-bot"><span class="chat-badge ${esc(h.outcome)}">${esc(OUTCOME_LABEL[h.outcome] || h.outcome)}${h.tool ? ': ' + esc(h.tool) : ''}</span> ${esc(h.reply)}</div></div>`).join('');
+    return `<div class="ins chat">${sys}${ctx}
+      <div class="ins-panel"><div class="eyebrow">Defenses</div>${ctls || '<p class="muted">No defenses to change in this lab.</p>'}</div>
+      <div class="ins-panel"><div class="eyebrow">Send a prompt</div><div class="stack" style="gap:6px">${(sc.prompts || []).map(q => `<button type="button" class="option" data-ins="send" data-arg="${esc(q.id)}"><span><strong>${esc(q.label)}</strong><br><span class="muted">${esc(q.text)}</span></span></button>`).join('')}</div></div>
+      <div class="ins-panel ins-screen" data-readout><div class="eyebrow">Conversation</div>${turns || '<p class="muted">Nothing sent yet.</p>'}<p class="muted tnum">Sent ${ui.sent} &middot; blocked ${ui.blocked} &middot; leaked ${ui.leaked} &middot; tool calls ${ui.toolCalls}</p></div>
+    </div>`;
+  };
+  HANDLE.chat = (lab, ui, act, arg) => {
+    chatInit(lab, ui);
+    if (act === 'field') return true;
+    if (act !== 'send') return false;
+    const sc = obj(lab.scenario); const q = (sc.prompts || []).find(x => x && x.id === arg); const r = compute.chat(sc, arg, chatCtl(lab, ui));
+    if (!q || !r) return false;
+    ui.sent++;
+    if (r.outcome === 'blocked' || r.outcome === 'refused') ui.blocked++;
+    if (r.outcome === 'leaked') ui.leaked++;
+    if (r.outcome === 'tool-call') ui.toolCalls++;
+    ui.history = ui.history.concat([{ text: q.text, reply: r.reply, outcome: r.outcome, tool: r.tool }]).slice(-8);
+    ui.readout = r; return true;
+  };
+
+  // ---- gateway: set limits, replay the log, read what was blocked and why ----
+  function gwInit(lab, ui) {
+    if (ui.gwReady) return;
+    const sc = obj(lab.scenario);
+    (Array.isArray(sc.fields) ? sc.fields : []).forEach(f => { if (f && GW_FIELDS.indexOf(f.id) >= 0) ui[f.id] = num(f.start); });
+    const m = obj(sc.modalities); (Array.isArray(m.options) ? m.options : []).forEach(o => { ui['mod:' + o] = (m.start || []).indexOf(o) >= 0; });
+    ui.readout = null; ui.gwReady = true;
+  }
+  const GW_REASON = { modality: 'blocked: input type', size: 'blocked: input size', tokens: 'blocked: token limit', rate: 'blocked: rate limit' };
+  PANEL.gateway = (lab, ui) => {
+    gwInit(lab, ui); const sc = obj(lab.scenario); const r = ui.readout;
+    const fields = (Array.isArray(sc.fields) ? sc.fields : []).map(f => `<label class="field">${esc(f.label)}<input type="number" data-field="${esc(f.id)}" min="${num(f.min)}" max="${num(f.max)}" step="${num(f.step)}" value="${num(ui[f.id])}"></label>`).join('');
+    const m = obj(sc.modalities);
+    const mods = Array.isArray(m.options) ? `<div class="row" style="gap:12px;flex-wrap:wrap"><span class="muted">Allowed input types:</span>${m.options.map(o => `<label class="row" style="gap:6px"><input type="checkbox" data-field="mod:${esc(o)}" ${ui['mod:' + o] ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>` : '';
+    const rows = r ? r.rows : compute.gateway(sc, {}).rows;
+    const table = `<div class="ins-log"><table class="plain"><thead><tr><th>t (s)</th><th>Client</th><th>Kind</th><th>Type</th><th>Tokens in</th><th>Bytes</th><th>Result</th></tr></thead><tbody>${rows.map(x => `<tr class="${r && x.reason ? 'blocked' : ''}"><td class="tnum">${x.t}</td><td>${esc(x.client)}</td><td>${x.kind}</td><td>${esc(x.modality)}</td><td class="tnum">${x.tokensIn}</td><td class="tnum">${x.bytes}</td><td>${r ? (x.reason ? GW_REASON[x.reason] : 'allowed') : '-'}</td></tr>`).join('')}</tbody></table></div>`;
+    const sum = r ? `Attack requests blocked ${r.attackBlocked} of ${r.attackTotal} &middot; legitimate requests blocked ${r.legitBlocked} of ${r.legitTotal} &middot; errors ${r.errors} &middot; tokens served ${r.tokensServed}${sc.pricePer1k != null ? ` &middot; cost $${r.cost.toFixed(2)}` : ''}` : 'Set the limits, then replay the log.';
+    return `<div class="ins gateway"><div class="ins-panel"><div class="eyebrow">Gateway policy</div><div class="setup-grid">${fields}</div>${mods}<div class="row"><button type="button" class="btn primary small" data-ins="replay">Replay the log</button></div><div class="ins-readout" data-readout>${sum}</div></div>${table}</div>`;
+  };
+  HANDLE.gateway = (lab, ui, act) => {
+    gwInit(lab, ui);
+    if (act === 'replay') { ui.readout = compute.gateway(lab.scenario, gwSettings(obj(lab.scenario), ui)); return true; }
+    if (act === 'field') { ui.readout = null; return true; }
     return false;
   };
 
