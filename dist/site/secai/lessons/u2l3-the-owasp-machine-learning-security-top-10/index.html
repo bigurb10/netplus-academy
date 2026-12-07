@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OWASP Machine Learning Security Top 10 | CompTIA SecAI+ CY0-001 | FieldReady Academy</title>
+<meta name="description" content="Your company&#39;s fraud detector is not a chatbot at all. It is a classifier that scores transactions. The LLM list does not fit it well; OWASP&#39;s Machine...">
+<link rel="canonical" href="https://fieldreadyacademy.com/secai/lessons/u2l3-the-owasp-machine-learning-security-top-10/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FieldReady Academy">
+<meta property="og:title" content="The OWASP Machine Learning Security Top 10">
+<meta property="og:description" content="Your company&#39;s fraud detector is not a chatbot at all. It is a classifier that scores transactions. The LLM list does not fit it well; OWASP&#39;s Machine...">
+<meta property="og:url" content="https://fieldreadyacademy.com/secai/lessons/u2l3-the-owasp-machine-learning-security-top-10/">
+<meta property="og:image" content="https://fieldreadyacademy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fieldreadyacademy.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/catalog.css">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The OWASP Machine Learning Security Top 10","description":"Your company's fraud detector is not a chatbot at all. It is a classifier that scores transactions. The LLM list does not fit it well; OWASP's Machine...","url":"https://fieldreadyacademy.com/secai/lessons/u2l3-the-owasp-machine-learning-security-top-10/","mainEntityOfPage":"https://fieldreadyacademy.com/secai/lessons/u2l3-the-owasp-machine-learning-security-top-10/","articleSection":"Unit 2: Securing AI Systems","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"SecAI Academy","url":"https://fieldreadyacademy.com/secai/lessons/"},"author":{"@type":"Organization","name":"FieldReady Academy","url":"https://fieldreadyacademy.com/"},"publisher":{"@type":"Organization","name":"FieldReady Academy","url":"https://fieldreadyacademy.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://fieldreadyacademy.com/"},{"@type":"ListItem","position":2,"name":"SecAI Academy","item":"https://fieldreadyacademy.com/secai/"},{"@type":"ListItem","position":3,"name":"Lessons","item":"https://fieldreadyacademy.com/secai/lessons/"},{"@type":"ListItem","position":4,"name":"The OWASP Machine Learning Security Top 10","item":"https://fieldreadyacademy.com/secai/lessons/u2l3-the-owasp-machine-learning-security-top-10/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TD548C4WQZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TD548C4WQZ');</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap row spread">
+    <a class="brand" href="/"><span class="mark">FR</span> FieldReady Academy</a>
+    <nav class="site-nav" aria-label="Course"><a href="/secai/">Overview</a><a href="/secai/lessons/" aria-current="page">Lessons</a><a href="/secai/practice-test/">Practice test</a><a href="/secai/cheatsheet/">Cheat sheet</a><a href="/secai/flashcards/">Flashcards</a><a href="/guides/">Guides</a><a href="/secai/app/" class="btn primary small">Start the course</a></nav>
+    <a class="discord" href="https://discord.gg/8mvaA7q9Er" target="_blank" rel="noopener" aria-label="Join the FieldReady Academy Discord" title="Join the Discord"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Courses</a><span class="sep">/</span><a href="/secai/">SecAI Academy</a><span class="sep">/</span><a href="/secai/lessons/">Lessons</a><span class="sep">/</span><span>The OWASP Machine Learning Security Top 10</span></nav>
+<article class="lesson">
+  <div class="row pills"><span class="pill accent">Unit 2</span><span class="pill">Securing</span><span class="pill">Objective 2.1</span><span class="muted">10 min read</span></div>
+  <h1>The OWASP Machine Learning Security Top 10</h1>
+  <p class="ink2 lede">Unit 2: Securing AI Systems. Lesson 10 of 44 in SecAI Academy.</p>
+  <div class="lesson-body"><p>Your company&#39;s fraud detector is not a chatbot at all. It is a classifier that scores transactions. The <abbr title="Large Language Model. A transformer model trained on huge text corpora to predict the next token.">LLM</abbr> list does not fit it well; <abbr title="Open Worldwide Application Security Project. A nonprofit community that publishes free application security guidance, including the AI Top 10 lists.">OWASP</abbr>&#39;s Machine Learning Security Top 10 does.</p><h3>The ten entries</h3><pre>Entry                         In plain words
+ML01 Input manipulation       crafted inputs fool the model at prediction time
+ML02 Data poisoning           corrupted training data skews what it learns
+ML03 Model inversion          probing outputs to rebuild sensitive training data
+ML04 Membership inference     testing whether a specific record was in training
+ML05 Model theft              copying the model by querying it or stealing weights
+ML06 AI supply chain attacks  compromise through third-party models, libraries, data
+ML07 Transfer learning attack bad behavior in a base model survives fine-tuning
+ML08 Model skewing            feedback slowly shifts the model&#39;s behavior
+ML09 Output integrity attack  output altered after inference, before anyone reads it
+ML10 Model poisoning          directly altering parameters or training to plant behavior</pre><h3>Applying it to the fraud model</h3><ul><li><strong>Input manipulation</strong>: a fraudster learns which small changes (amount just under a threshold, a familiar merchant code) flip the score to &quot;legitimate.&quot;</li><li><strong>Data poisoning</strong>: chargebacks are mislabeled on purpose so a pattern is learned as normal.</li><li><strong>Model inversion</strong> and <strong>membership inference</strong>: a partner with <abbr title="Application Programming Interface. A defined way for one program to call another; most AI models are reached through an API.">API</abbr> access probes scores to learn about customers in the training data. Returning only a decision, not a precise confidence score, makes both harder.</li><li><strong>Model theft</strong>: a competitor queries the <abbr title="Application Programming Interface. A defined way for one program to call another; most AI models are reached through an API.">API</abbr> thousands of times to build a copy.</li><li><strong>Model skewing</strong>: a gang submits feedback marking their own fraud as legitimate, a little at a time.</li><li><strong>Output integrity attack</strong>: the score is changed in transit between the model and the payment system.</li></ul><h3><abbr title="Large Language Model. A transformer model trained on huge text corpora to predict the next token.">LLM</abbr> list versus <abbr title="Machine Learning. AI that learns patterns from data instead of following hand-written rules.">ML</abbr> list</h3><p>The <abbr title="Large Language Model. A transformer model trained on huge text corpora to predict the next token.">LLM</abbr> list is about applications built on language models: prompts, plug-ins, agents, and output handling. The <abbr title="Machine Learning. AI that learns patterns from data instead of following hand-written rules.">ML</abbr> list is about any trained model, including classifiers and detectors, and focuses on training data, the model itself, and its inputs and outputs. Many <abbr title="Artificial Intelligence. Machines doing tasks that normally need human judgment: recognizing, predicting, writing, deciding.">AI</abbr> systems need both. A <abbr title="Retrieval-Augmented Generation. Fetching documents at query time and adding them to the prompt so the model answers from them.">RAG</abbr> chatbot built on a fine-tuned model inherits <abbr title="Machine Learning. AI that learns patterns from data instead of following hand-written rules.">ML</abbr> risks underneath its <abbr title="Large Language Model. A transformer model trained on huge text corpora to predict the next token.">LLM</abbr> risks.</p><div class="tip">Tip: if the system makes predictions rather than conversation, start from the <abbr title="Machine Learning. AI that learns patterns from data instead of following hand-written rules.">ML</abbr> list.</div><div class="tip">Exam tip: rebuild training data from outputs is model inversion; was this record in the training set is membership inference; base model behavior survives fine-tuning is a transfer learning attack.</div></div>
+  <div class="hook"><span class="eyebrow">Remember</span><div>Not every <abbr title="Artificial Intelligence. Machines doing tasks that normally need human judgment: recognizing, predicting, writing, deciding.">AI</abbr> is a chatbot. Ten attacks on the models that score, sort, and detect.</div></div>
+  
+  <section class="deep"><div class="eyebrow">Deeper explanation</div><h2>The OWASP Machine Learning Security Top 10, explained slowly</h2><div class="lesson-body deep-body"><h3>Worked example: attacks on a malware classifier</h3><p>An endpoint vendor ships a model that classifies files as malicious or benign. Walk the <abbr title="Machine Learning. AI that learns patterns from data instead of following hand-written rules.">ML</abbr> Security Top 10 over it.</p><pre>Entry                       How it plays out                                          Control
+Input manipulation          attacker appends benign strings until score flips          adversarial training, multiple detectors
+Data poisoning              mislabeled samples slipped into a shared feed              verify feed sources, review labels
+Model inversion             probing scores to rebuild features of private samples     return verdicts, not raw scores
+Membership inference        testing whether a customer&#39;s file was in training         limit confidence detail, differential privacy
+Model theft                 querying the cloud API at scale to clone the classifier    rate limits, quotas, monitoring
+AI supply chain attacks     tampered pretrained model downloaded from a public hub     signed models, scanning, known publishers
+Transfer learning attack    backdoored base model survives the vendor&#39;s fine-tuning    vet base models, trigger testing
+Model skewing               false-positive reports flood the feedback channel           review feedback before retraining
+Output integrity attack     malware on the host rewrites the verdict before display   signed verdicts, tamper-resistant agent
+Model poisoning             insider alters weights in the model registry               access control, integrity checks on artifacts</pre><h3>Inversion versus membership inference</h3><p>These two are easy to confuse.</p><ul><li><strong>Model inversion</strong> reconstructs what training data looked like: an average face for a name, typical features of a class, or a sensitive attribute of a person.</li><li><strong>Membership inference</strong> answers a yes or no question: was this specific record in the training set? That alone can be sensitive. Knowing a person&#39;s record was in a cancer clinic&#39;s model reveals a diagnosis.</li></ul><p>Both feed on detailed outputs, especially precise confidence scores, and on overfit models that behave differently on data they memorized. Returning coarse answers, regularizing against overfitting, and differential privacy all help.</p><h3>Skewing versus poisoning</h3><p><strong>Data poisoning</strong> corrupts the training set, usually before or during a training run. <strong>Model skewing</strong> works through the feedback loop of a live system, nudging it over time with ratings, reports, or labeled corrections, each one too small to notice. The defense for skewing is to treat feedback as untrusted data: rate-limit it, look for coordinated sources, and review it before it is used for retraining.</p><h3>Output integrity</h3><p>An <strong>output integrity attack</strong> does not touch the model. It changes the result after inference: on the network, in a compromised service between the model and the consumer, or on the endpoint that displays it. <abbr title="Transport Layer Security. The protocol that encrypts data in transit, as in HTTPS.">TLS</abbr>, signing results, and protecting the components in the path are the controls.</p><div class="tip">Exam tip: a question about results being altered between the model and the decision system is an output integrity attack; slow drift through a feedback channel is model skewing.</div></div></section>
+</article>
+<aside class="card cta stack">
+  <div class="eyebrow">Keep going</div>
+  <h2>Check what you learned</h2>
+  <p class="ink2">This lesson's 4-question checkpoint, the starter test, every other lesson, and unlimited practice tests are free in the course. Progress saves in your browser, and to your account if you sign in.</p>
+  <p><a class="btn primary" href="/secai/app/#lesson/u2l3">Open this lesson in the course</a> <a class="btn" href="/secai/cheatsheet/">Read the cheat sheet</a></p>
+</aside>
+<nav class="pager" aria-label="Lessons">
+  <a href="/secai/lessons/u2l2-the-owasp-llm-top-10/" rel="prev">&larr; The OWASP LLM Top 10</a>
+  <a href="/secai/lessons/">All lessons</a>
+  <a href="/secai/lessons/u2l4-mitre-atlas-the-mit-ai-risk-repository-and-the-cve-ai-working-group/" rel="next">MITRE ATLAS, the MIT AI Risk Repository, and the CVE AI Working Group &rarr;</a>
+</nav>
+</main>
+<footer class="wrap muted">FieldReady Academy. All course content is original. Everything is free while we launch.</footer>
+</body>
+</html>

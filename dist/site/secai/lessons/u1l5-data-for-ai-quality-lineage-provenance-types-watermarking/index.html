@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data for AI: Quality, Lineage, Provenance, Types, Watermarking | CompTIA SecAI+ CY0-001 | FieldReady Academy</title>
+<meta name="description" content="A data engineer proposes training the new phishing classifier on a dataset downloaded from a public forum. Your job is to ask the questions that keep...">
+<link rel="canonical" href="https://fieldreadyacademy.com/secai/lessons/u1l5-data-for-ai-quality-lineage-provenance-types-watermarking/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FieldReady Academy">
+<meta property="og:title" content="Data for AI: Quality, Lineage, Provenance, Types, Watermarking">
+<meta property="og:description" content="A data engineer proposes training the new phishing classifier on a dataset downloaded from a public forum. Your job is to ask the questions that keep...">
+<meta property="og:url" content="https://fieldreadyacademy.com/secai/lessons/u1l5-data-for-ai-quality-lineage-provenance-types-watermarking/">
+<meta property="og:image" content="https://fieldreadyacademy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fieldreadyacademy.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/catalog.css">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Data for AI: Quality, Lineage, Provenance, Types, Watermarking","description":"A data engineer proposes training the new phishing classifier on a dataset downloaded from a public forum. Your job is to ask the questions that keep...","url":"https://fieldreadyacademy.com/secai/lessons/u1l5-data-for-ai-quality-lineage-provenance-types-watermarking/","mainEntityOfPage":"https://fieldreadyacademy.com/secai/lessons/u1l5-data-for-ai-quality-lineage-provenance-types-watermarking/","articleSection":"Unit 1: Basic AI Concepts","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"SecAI Academy","url":"https://fieldreadyacademy.com/secai/lessons/"},"author":{"@type":"Organization","name":"FieldReady Academy","url":"https://fieldreadyacademy.com/"},"publisher":{"@type":"Organization","name":"FieldReady Academy","url":"https://fieldreadyacademy.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://fieldreadyacademy.com/"},{"@type":"ListItem","position":2,"name":"SecAI Academy","item":"https://fieldreadyacademy.com/secai/"},{"@type":"ListItem","position":3,"name":"Lessons","item":"https://fieldreadyacademy.com/secai/lessons/"},{"@type":"ListItem","position":4,"name":"Data for AI: Quality, Lineage, Provenance, Types, Watermarking","item":"https://fieldreadyacademy.com/secai/lessons/u1l5-data-for-ai-quality-lineage-provenance-types-watermarking/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TD548C4WQZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TD548C4WQZ');</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap row spread">
+    <a class="brand" href="/"><span class="mark">FR</span> FieldReady Academy</a>
+    <nav class="site-nav" aria-label="Course"><a href="/secai/">Overview</a><a href="/secai/lessons/" aria-current="page">Lessons</a><a href="/secai/practice-test/">Practice test</a><a href="/secai/cheatsheet/">Cheat sheet</a><a href="/secai/flashcards/">Flashcards</a><a href="/guides/">Guides</a><a href="/secai/app/" class="btn primary small">Start the course</a></nav>
+    <a class="discord" href="https://discord.gg/8mvaA7q9Er" target="_blank" rel="noopener" aria-label="Join the FieldReady Academy Discord" title="Join the Discord"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Courses</a><span class="sep">/</span><a href="/secai/">SecAI Academy</a><span class="sep">/</span><a href="/secai/lessons/">Lessons</a><span class="sep">/</span><span>Data for AI: Quality, Lineage, Provenance, Types, Watermarking</span></nav>
+<article class="lesson">
+  <div class="row pills"><span class="pill accent">Unit 1</span><span class="pill">Concepts</span><span class="pill">Objective 1.2</span><span class="muted">11 min read</span></div>
+  <h1>Data for AI: Quality, Lineage, Provenance, Types, Watermarking</h1>
+  <p class="ink2 lede">Unit 1: Basic AI Concepts. Lesson 5 of 44 in SecAI Academy.</p>
+  <div class="lesson-body"><p>A data engineer proposes training the new phishing classifier on a dataset downloaded from a public forum. Your job is to ask the questions that keep bad data from becoming a bad model.</p><h3>The processing steps and why each matters</h3><pre>Step                What it does                                 Security reason
+Data cleansing      removes duplicates, errors, junk, secrets   no API keys or PII baked in
+Data verification   checks records against rules and sources    catches fabricated records
+Data lineage        tracks every move and transformation        trace a bad model to a bad step
+Data provenance     records origin and supplier                 unknown origin = poisoning risk
+Data integrity      proves data is unchanged (hashes, access)   detects tampering before training
+Data augmentation   adds varied copies of existing examples     robustness; check synthetic data
+Data balancing      evens out how often each class appears      reduces bias against a group</pre><p><strong>Provenance</strong> answers &quot;where did this come from and who supplied it.&quot; <strong>Lineage</strong> answers &quot;what happened to it on the way here.&quot; You need both to investigate a model that suddenly misbehaves.</p><p>Quality also means <strong>completeness</strong> and <strong>consistency</strong>: no missing fields or gaps in time, and the same value recorded the same way everywhere. A dataset with whole months missing, or with &quot;high&quot;, &quot;High priority&quot;, and &quot;3&quot; all meaning the same urgency, teaches the model a distorted picture.</p><h3>Data types</h3><ul><li><strong>Structured data</strong>: fixed columns, like database tables. Easy to classify and mask field by field.</li><li><strong>Semi-structured data</strong>: <abbr title="JavaScript Object Notation. A text format of key and value pairs; a common semi-structured data type.">JSON</abbr>, <abbr title="Extensible Markup Language. A tagged text format for structured documents; a semi-structured data type.">XML</abbr>, and log lines with keys but a flexible shape. Secrets hide in free-text fields.</li><li><strong>Unstructured data</strong>: emails, PDFs, chat transcripts, images, audio. Most <abbr title="Artificial Intelligence. Machines doing tasks that normally need human judgment: recognizing, predicting, writing, deciding.">AI</abbr> input is unstructured, and it is the hardest to redact.</li></ul><h3>Watermarking</h3><p><strong>Watermarking</strong> hides a detectable mark in content. On <abbr title="Artificial Intelligence. Machines doing tasks that normally need human judgment: recognizing, predicting, writing, deciding.">AI</abbr> output, it helps prove that an image or text came from a particular model, which supports deepfake detection and provenance labels. On a dataset, a watermark helps prove that someone trained on your data without permission. Watermarks can be weakened by heavy editing, so treat them as evidence, not proof.</p><h3>How bad data becomes a bad model</h3><p>A model is a summary of its training data. Mislabeled samples teach wrong answers. Unbalanced samples teach bias. A handful of planted samples can teach a hidden trigger. Secrets in the data can be repeated back to users.</p><div class="tip">Tip: hash the final training set and record the hash with the model version. If the model misbehaves later, you can prove whether the data changed.</div><div class="tip">Exam tip: origin is provenance; the trail of transformations is lineage; unchanged is integrity; evening out classes is balancing.</div></div>
+  <div class="hook"><span class="eyebrow">Remember</span><div>The model is a summary of its data. Seven checks that keep the summary honest.</div></div>
+  
+  <section class="deep"><div class="eyebrow">Deeper explanation</div><h2>Data for AI: Quality, Lineage, Provenance, Types, Watermarking, explained slowly</h2><div class="lesson-body deep-body"><h3>Worked example: vetting a downloaded dataset</h3><p>A data engineer finds a public phishing dataset of 200,000 labeled emails and wants to train on it. Walk it through the checks before it touches the pipeline.</p><pre>Check               Question                                      Finding
+Provenance          who published it, when, with what license    anonymous forum upload, no license
+Verification        do labels match a sample you check by hand   9 of 100 sampled labels wrong
+Cleansing           any secrets or personal data inside           real names and addresses in bodies
+Integrity           does it match a published hash               no hash published
+Balancing           ratio of phishing to clean                   95 percent phishing
+Lineage             what was done to it before upload            unknown</pre><p>Every row is a problem. Unknown provenance and no published hash mean anyone could have planted samples. A 9 percent label error rate is high enough to teach wrong lessons, and could be deliberate. Personal data in the bodies creates a privacy problem and a leakage risk. The class balance would make the model flag almost everything.</p><p>The decision: do not train on it as is. Either find a source with known provenance, or use it only after relabeling a verified subset, scrubbing personal data, rebalancing against your own clean mail, and recording a hash of the final set.</p><h3>Augmentation and balancing</h3><p><strong>Data augmentation</strong> creates new training examples from existing ones: paraphrasing a phishing email, changing names and amounts, rotating an image. It helps the model generalize. <strong>Data balancing</strong> evens out class counts or group representation so the model does not simply learn the majority answer. Both change the dataset, so both belong in the lineage record.</p><h3>Watermarking, two directions</h3><pre>Watermark on        Purpose                               Limit
+AI output           show content came from a given model  editing, cropping, or paraphrasing weakens it
+A dataset           prove someone trained on your data    must be planted before release</pre><p>Output watermarks support content provenance and deepfake detection. Dataset watermarks, sometimes called canaries, are unusual records that a model trained on your data will later reproduce.</p><h3>Data types and handling</h3><p>Structured data is easy to classify and mask column by column. Semi-structured data such as <abbr title="JavaScript Object Notation. A text format of key and value pairs; a common semi-structured data type.">JSON</abbr> and logs needs field-level parsing plus a scan of free-text fields. Unstructured data needs detection tools that find names, numbers, and secrets inside text, images, and audio.</p><div class="tip">Exam tip: a scenario that asks how to prove where training data came from points to provenance; how to trace what happened to it points to lineage; how to prove it was not altered points to integrity.</div></div></section>
+</article>
+<aside class="card cta stack">
+  <div class="eyebrow">Keep going</div>
+  <h2>Check what you learned</h2>
+  <p class="ink2">This lesson's 4-question checkpoint, the starter test, every other lesson, and unlimited practice tests are free in the course. Progress saves in your browser, and to your account if you sign in.</p>
+  <p><a class="btn primary" href="/secai/app/#lesson/u1l5">Open this lesson in the course</a> <a class="btn" href="/secai/cheatsheet/">Read the cheat sheet</a></p>
+</aside>
+<nav class="pager" aria-label="Lessons">
+  <a href="/secai/lessons/u1l4-prompt-engineering-system-and-user-prompts-roles-templates-zero-one-and-multi-shot/" rel="prev">&larr; Prompt Engineering: System and User Prompts, Roles, Templates, Zero-, One-, and Multi-Shot</a>
+  <a href="/secai/lessons/">All lessons</a>
+  <a href="/secai/lessons/u1l6-rag-embeddings-and-vector-storage/" rel="next">RAG, Embeddings, and Vector Storage &rarr;</a>
+</nav>
+</main>
+<footer class="wrap muted">FieldReady Academy. All course content is original. Everything is free while we launch.</footer>
+</body>
+</html>
