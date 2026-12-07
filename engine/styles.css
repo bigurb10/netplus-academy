@@ -403,11 +403,12 @@ textarea.io { width: 100%; min-height: 120px; font-family: var(--font-mono); fon
 .ins-sys summary { cursor: pointer; color: var(--muted); }
 .ins-sys pre { margin-top: 6px; white-space: pre-wrap; }
 .chat-turn { display: grid; gap: 6px; margin: 8px 0; }
-.chat-user { justify-self: end; max-width: 85%; background: var(--accent-soft); padding: 8px 10px; border-radius: 8px; }
-.chat-bot { max-width: 85%; background: var(--surface-2); padding: 8px 10px; border-radius: 8px; }
+.chat-user { justify-self: end; max-width: 85%; background: var(--accent-soft); color: var(--ink); padding: 8px 10px; border-radius: 8px; }
+.chat-bot { max-width: 85%; background: var(--surface-2); color: var(--ink); padding: 8px 10px; border-radius: 8px; }
 .chat-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 6px; border: 1px solid var(--line); }
 .chat-badge.blocked, .chat-badge.refused { color: #2e9e55; border-color: #2e9e55; }
 .chat-badge.leaked, .chat-badge.tool-call { color: #C8322B; border-color: #C8322B; }
+.gateway .ins-readout { font-size: 1rem; line-height: 1.5; }
 .ins-log { overflow-x: auto; }
 .ins-log table { font-size: 0.85rem; }
 .ins-log tr.blocked { background: var(--accent-soft); }
