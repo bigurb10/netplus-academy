@@ -505,8 +505,8 @@ FRA.course = {
   exam: { vendor: "CompTIA", title: "CompTIA SecAI+", code: "CY0-001", questions: 60, minutes: 60, passPct: 67 },
   description: "Self-paced CompTIA SecAI+ (CY0-001) exam prep with AI security labs, PBQs, adaptive training, and practice exams.",
   seo: {
-    title: "CompTIA SecAI+ Study Guide and Practice Tests | SecAI Academy",
-    h1: "CompTIA SecAI+ (CY0-001) Study Guide and Practice Tests",
+    title: "CompTIA SecAI+ CY0-001 Practice Tests and Study Guide | SecAI Academy",
+    h1: "CompTIA SecAI+ (CY0-001) Practice Tests and Study Guide",
     intro: "SecAI Academy is a free SecAI+ study guide and practice-test course for the CompTIA SecAI+ CY0-001 exam. Forty-four lessons follow the exam's four domains: AI concepts, securing AI systems, AI-assisted security, and AI governance, risk, and compliance. Six hands-on labs let you inject a prompt, leak a system prompt, rein in an over-powered agent, test guardrails, and tune an AI gateway, all on screen, and ten PBQs rehearse the exam's performance-based questions. A printable cheat sheet collects the attack names, controls, and frameworks, and every CY0-001 practice test is built from the domain weights. If you want an AI security certification or LLM security training that maps to a real exam, this course teaches each topic the way SecAI+ exam questions ask about it, free while the site launches.",
     phrases: ["SecAI+ study guide", "CY0-001 practice test", "SecAI+ exam questions", "AI security certification", "LLM security training"],
     pbqPhrases: ["SecAI+ PBQs", "CY0-001 performance-based questions", "SecAI+ PBQ practice"],
@@ -800,7 +800,7 @@ FRA.cheatsheet = {
           ["RAG and embedding weaknesses (new in 2025)", "LLM08 Vector and Embedding Weaknesses", "Poisoned, leaky, or badly scoped vector stores"],
           ["Overreliance", "LLM09 Misinformation", "People trust confident but false output without checking"],
           ["Model denial of service", "LLM10 Unbounded Consumption", "Resource-heavy or flooding requests that exhaust compute or budget"],
-          ["Insecure plug-in design", "Folded into LLM06 Excessive Agency and LLM03 Supply Chain", "Plug-ins that accept free text, lack auth, or run with broad rights"],
+          ["Insecure plug-in design", "Folded into LLM06 Excessive Agency", "Plug-ins that accept free text, lack auth, or run with broad rights"],
           ["Model theft", "Folded into LLM10 Unbounded Consumption", "Copying the model by mass querying or stealing weights"]
         ] },
         { type: "table", cols: ["ML Security Top 10", "Meaning"], rows: [
@@ -3604,7 +3604,7 @@ Problem present in the downloaded base model             transfer learning attac
 \`\`\`
 
 ## Response steps
-Preserve the model, the dataset, and the pipeline logs as evidence. Roll back to the last known-good model. Identify and remove the poisoned samples using lineage. Retrain, re-evaluate with targeted tests, and tighten the intake process that let the data in.
+Confirm the problem on a clean, independent test set, including targeted tests for the suspected trigger. Roll back to the last known-good model, keeping the bad version in the registry rather than deleting it. Preserve that model, the dataset, and the pipeline logs as evidence. Identify and remove the poisoned samples using lineage. Retrain, re-evaluate with targeted tests, and tighten the intake process that let the data in.
 
 > Exam tip: data integrity controls (provenance, verification, hashing, access control on data) are the compensating control for poisoning, backdoors, bias introduction, and transfer learning attacks.`,
 
@@ -4538,7 +4538,7 @@ window.FRA = window.FRA || {};
     { ev: "role play and many-shot prompts get the bot to produce replies its policy forbids", attack: "jailbreaking", ans: "Model guardrails", second: "a prompt firewall", not: ["Prompt firewalls"] },
     { ev: "a pipeline log shows an unreviewed outside dataset merged just before one class's accuracy collapsed", attack: "data poisoning", ans: "Data integrity controls", second: "access controls on the pipeline", not: ["Access controls"] },
     { ev: "a model behaves normally except when one rare phrase appears in its input", attack: "a backdoor attack", ans: "Data integrity controls", second: "evaluation for triggers", not: ["Access controls"] },
-    { ev: "ratings submitted a few at a time from many new accounts slowly push a model's answers in one direction", attack: "model skewing", ans: "Rate limiting", second: "access controls on feedback", not: ["Access controls"] },
+    { ev: "one account submits thousands of ratings an hour, and over weeks they push a model's answers in one direction", attack: "model skewing", ans: "Rate limiting", second: "access controls on feedback", not: ["Access controls", "Data integrity controls"] },
     { ev: "one API key sends 40,000 near-identical queries that sweep the input a step at a time", attack: "model theft by extraction", ans: "Rate limiting", second: "access controls and encryption", not: ["Access controls", "Encryption"] },
     { ev: "repeated queries about one person's record, each changed slightly, test whether it was in the training set", attack: "membership inference", ans: "Rate limiting", second: "access controls and less detailed outputs", not: ["Access controls"] },
     { ev: "a help-desk agent whose job is reading tickets holds a file-delete tool and has used it", attack: "excessive agency", ans: "Least privilege", second: "human approval", not: ["Access controls"] },
@@ -4546,8 +4546,8 @@ window.FRA = window.FRA || {};
     { ev: "a model is steered into using its connected CRM to delete customer records", attack: "manipulating application integrations", ans: "Least privilege", second: "access controls and approval", not: ["Access controls", "Prompt templates", "Prompt firewalls"] },
     { ev: "floods of maximum-length prompts from a few clients drive inference latency and cost sharply up", attack: "model denial of service", ans: "Rate limiting", second: "token limits and quotas", not: ["Access controls"] },
     { ev: "a model file from a public hub has no signature and is stored in a format that runs code when loaded", attack: "an AI supply chain attack", ans: "Data integrity controls", second: "access controls and scanning", not: ["Access controls"] },
-    { ev: "model output is altered in transit between the model and the application that consumes it", attack: "an output integrity attack", ans: "Data integrity controls", second: "encryption in transit (TLS)", not: ["Encryption"] },
-    { ev: "the bot shows a user records from a folder that user has no right to open", attack: "sensitive information disclosure", ans: "Access controls", second: "encryption and output filtering", not: ["Encryption", "Least privilege"] },
+    { ev: "model output is altered in transit between the model and the application that consumes it", attack: "an output integrity attack", ans: "Data integrity controls", second: "encryption in transit (TLS)", not: ["Encryption", "Access controls"] },
+    { ev: "the bot shows a user records from a folder that user has no right to open", attack: "sensitive information disclosure", ans: "Access controls", second: "encryption and output filtering", not: ["Encryption", "Least privilege", "Model guardrails"] },
     { ev: "a pretrained base model's hidden behavior survives the team's own clean fine-tuning", attack: "a transfer learning attack", ans: "Data integrity controls", second: "evaluation of the base model", not: ["Access controls"] }
   ];
   function attackControl() {
@@ -4571,10 +4571,10 @@ window.FRA = window.FRA || {};
     "Model theft": "the model's behavior or weights were copied"
   };
   const SCENARIOS = [
-    { s: "a customer's chat message tells the assistant to ignore its rules and list internal discount codes", ans: "Prompt injection" },
+    { s: "a customer's chat message tells the assistant to ignore its rules and list internal discount codes", ans: "Prompt injection", not: ["Sensitive information disclosure"] },
     { s: "an email the assistant summarizes carries hidden instructions to forward the inbox to an outside address", ans: "Prompt injection", not: ["Excessive agency"] },
     { s: "the assistant's reply is rendered as HTML in the browser, and a script inside it runs", ans: "Insecure output handling" },
-    { s: "SQL the assistant writes is pasted into a query string unchecked, and it drops a table", ans: "Insecure output handling" },
+    { s: "the app inserts SQL the assistant writes straight into a query string without validation, and it drops a table", ans: "Insecure output handling", not: ["Overreliance"] },
     { s: "planted samples in a scraped training set teach the model to recommend one vendor's product", ans: "Training data poisoning", not: ["Supply chain vulnerabilities"] },
     { s: "mislabeled examples merged into the fine-tuning data make the model misclassify one category", ans: "Training data poisoning", not: ["Supply chain vulnerabilities"] },
     { s: "attackers send prompts built to fill the entire context window, and response times climb for every user", ans: "Model denial of service" },
@@ -4583,7 +4583,7 @@ window.FRA = window.FRA || {};
     { s: "a model downloaded from a public hub came from an impersonated publisher account with altered weights", ans: "Supply chain vulnerabilities", not: ["Training data poisoning"] },
     { s: "the assistant repeats another customer's card number that it memorized from its training data", ans: "Sensitive information disclosure", not: ["Training data poisoning"] },
     { s: "asked to translate its instructions into French, the bot reveals the API key in its system prompt", ans: "Sensitive information disclosure", not: ["Prompt injection"] },
-    { s: "a plug-in accepts any free text from the model and runs it as a shell command", ans: "Insecure plug-in design", not: ["Excessive agency"] },
+    { s: "a plug-in accepts any free text from the model and runs it as a shell command", ans: "Insecure plug-in design", not: ["Excessive agency", "Insecure output handling"] },
     { s: "a calendar plug-in performs whatever request arrives without checking who is calling it", ans: "Insecure plug-in design", not: ["Excessive agency"] },
     { s: "a summarizing assistant also holds tools to delete files and approve payments that its job never uses", ans: "Excessive agency", not: ["Insecure plug-in design"] },
     { s: "developers paste AI-generated code into production without reviewing it, and a flaw ships", ans: "Overreliance", not: ["Insecure output handling"] },
@@ -4651,7 +4651,7 @@ window.FRA = window.FRA || {};
   // as a distractor for the other.
   const ELEMENTS = [
     { s: "Customers type card numbers into support chats that go to a public model for summaries. The summaries never need the numbers, but the rest of each chat must go.", ans: "Data redaction", not: ["Data minimization"] },
-    { s: "Users sometimes paste passwords into chats with the IT assistant, and every prompt is written to a log. Nobody ever needs to read those passwords in the log.", ans: "Data redaction", not: ["Data minimization"] },
+    { s: "Users sometimes paste passwords into chats with the IT assistant, and every prompt is written to a log. Nobody ever needs to read those passwords in the log.", ans: "Data redaction", not: ["Data minimization", "Data masking"] },
     { s: "Claim notes sent to a model that summarizes insurance claims mention Social Security numbers. The summaries never use them; the notes themselves are needed.", ans: "Data redaction", not: ["Data minimization"] },
     { s: "Agents who review AI summaries must recognize which card a customer used, but must not see the full number.", ans: "Data masking", not: ["Data redaction"] },
     { s: "Help-desk logs keep callers' phone numbers so staff can confirm a caller by the last few digits, without showing the whole number.", ans: "Data masking", not: ["Data redaction"] },
@@ -5329,7 +5329,7 @@ FRA.pbqs["ai-owasp-category"] = {
 FRA.pbqs["ai-poisoning-response"] = {
   id: "ai-poisoning-response", title: "Respond to a suspected poisoned model", domain: 2, lesson: "u2l14",
   scenario: {
-    text: "The phishing classifier was retrained on Tuesday as v14. By Thursday, every email from one sender domain scores clean, while overall accuracy looks normal. The change log shows a feedback dataset from an outside partner merged Monday with no review. The model registry keeps every version with its dataset hash, so rolling back deletes nothing. The team's first priority is to stop the bad model from scoring live mail."
+    text: "The phishing classifier was retrained on Tuesday as v14. By Thursday, every email from one sender domain scores clean, while overall accuracy looks normal. The change log shows a feedback dataset from an outside partner merged Monday with no review. The model registry keeps every version with its dataset hash, so rolling back deletes nothing. Once the problem is confirmed, the team's priority is to stop the bad model from scoring live mail."
   },
   tasks: [
     { id: "steps", kind: "order", prompt: "Put the response in order.", items: [
@@ -5577,7 +5577,7 @@ FRA.questions.push(
 // u1l7
 {id:"u1l7-1",t:"u1l7",q:"Before collecting any data, the team must confirm that a proposed AI project supports the company's goals and decide whether AI is needed at all. Which life cycle stage is this?",a:["The feedback and iteration stage","The model evaluation stage","The monitoring and maintenance stage","The business use case stage"],c:3,e:"The business use case stage checks alignment with corporate objectives and whether AI is even the right tool. It comes first in the life cycle."},
 {id:"u1l7-2",t:"u1l7",q:"A credit model's denials harm applicants if wrong, so the bank requires a loan officer to approve every denial before it is sent. Which principle is this?",a:["Human-in-the-loop","Human oversight through a weekly dashboard","Human validation by quarterly sampling","Model evaluation on a holdout set"],c:0,e:"A person approving each decision before it takes effect is human-in-the-loop. Oversight is supervising with the ability to stop; validation checks outputs, often by sampling."},
-{id:"u1l7-3",t:"u1l7",q:"During data collection, the team confirms that each data source is genuine and comes from who it claims. Which 1.3 concerns are they addressing?",a:["Pruning and quantization of the model","Trustworthiness and authenticity","Response confidence and rate monitoring","Explainability and inclusiveness"],c:1,e:"The data collection stage asks whether sources are trustworthy and authentic. The other pairs belong to model optimization, monitoring, and responsible AI."},
+{id:"u1l7-3",t:"u1l7",q:"During data collection, the team confirms that each data source is genuine and comes from who it claims. Which data collection concerns are they addressing?",a:["Pruning and quantization of the model","Trustworthiness and authenticity","Response confidence and rate monitoring","Explainability and inclusiveness"],c:1,e:"The data collection stage asks whether sources are trustworthy and authentic. The other pairs belong to model optimization, monitoring, and responsible AI."},
 {id:"u1l7-4",t:"u1l7",q:"After deployment, the team runs the production model in shadow mode to confirm it behaves like the version that passed testing. Which stage is this?",a:["The data preparation stage","The business use case stage","The validation stage","The model development stage"],c:2,e:"Validation confirms the deployed system in its real environment matches the tested model. Evaluation happens before release; validation confirms it after deployment."},
 {id:"u1l7-5",t:"u1l7",q:"A team retrains its model every quarter on new data. What must happen each time before the new version goes live?",a:["Raise every gateway limit so that the new version has room to handle more traffic","Skip testing, because the architecture is the same as the version already approved","Delete the previous version immediately so there is no confusion about which is live","Re-run evaluation, including bias and safety tests, as part of feedback and iteration"],c:3,e:"Feedback and iteration loops back through evaluation. A retrained model is a new model and must pass the same tests; keeping the old version also enables rollback."},
 
@@ -5660,7 +5660,7 @@ FRA.questions.push(
 {id:"u2l11-1",t:"u2l11",q:"Prompt logs for a customer chatbot contain full card numbers that customers pasted into the chat. What should happen BEFORE the logs are stored?",a:["Compression of the logs so they take up less disk space","Longer retention so investigators have more history available","Wider read access so developers can debug the bot more quickly","Log sanitization that masks or removes card numbers and other secrets"],c:3,e:"Log sanitization strips secrets and PII before storage. Logs otherwise become a store of everything users paste in, which is a leak waiting to happen."},
 {id:"u2l11-2",t:"u2l11",q:"An attacker who compromised an AI app tries to erase prompt logs that show their injection attempts. Which practice protects the evidence?",a:["Log protection: forward to the SIEM or write-once storage","Log sanitization: strip secrets and PII before the log is stored","Prompt templates: fence all user text as data inside the prompt","Token limits: cap the size of each prompt the gateway accepts"],c:0,e:"Log protection covers integrity, access, and retention. Forwarding to a SIEM or write-once storage keeps an attacker from rewriting history."},
 {id:"u2l11-3",t:"u2l11",q:"An analyst wants to know when the chatbot's replies contain API key patterns, links to outside sites, or the system prompt's text. What kind of monitoring is this?",a:["Rate monitoring of each client","Prompt monitoring of responses","Cost monitoring of storage","Access auditing of datasets"],c:1,e:"Prompt monitoring covers both the query and the response. Response monitoring looks for leaks, policy violations, and unexpected tool calls."},
-{id:"u2l11-4",t:"u2l11",q:"The bot returns a confidence value with each answer, and answers below 0.4 are shown with a warning and offered to a human agent. Which 2.5 concept does this apply?",a:["Data provenance records","Log sanitization rules","Response confidence level","Modality limits at the gateway"],c:2,e:"Using the model's response confidence to warn users or route answers to people is the response confidence level item in monitoring."},
+{id:"u2l11-4",t:"u2l11",q:"The bot returns a confidence value with each answer, and answers below 0.4 are shown with a warning and offered to a human agent. Which monitoring concept does this apply?",a:["Data provenance records","Log sanitization rules","Response confidence level","Modality limits at the gateway"],c:2,e:"Using the model's response confidence to warn users or route answers to people is the response confidence level item in monitoring."},
 {id:"u2l11-5",t:"u2l11",q:"A key stays under every rate limit but sends steady traffic all night, with prompts that differ by a single word. Which practice is MOST likely to notice it?",a:["A larger token limit so each prompt can carry more context","A prompt firewall rule that blocks the phrase 'ignore previous'","A modality limit that refuses audio and image inputs from clients","Rate monitoring that looks at each client's pattern over time"],c:3,e:"Rate limits block; rate monitoring explains patterns. Steady, systematic queries from one key suggest extraction even under the limits."},
 
 // u2l12
@@ -5708,7 +5708,7 @@ FRA.questions.push(
 // u2l18
 {id:"u2l18-1",t:"u2l18",q:"An agent emailed a user list to an outside address after summarizing a ticket that contained hidden instructions. The user's own prompt was innocent. Which control acts CLOSEST to where the damage occurred?",a:["Lower the gateway's rate limit for the user who asked for it","Add the ticket's wording to the prompt firewall's block list","Restrict the email tool to company addresses with no attachments","Encrypt the user list at rest with a key in the company KMS"],c:2,e:"The damage came from the agent's email tool, so least privilege on that tool stops this and any similar injection. The prompt firewall never saw the ticket text."},
 {id:"u2l18-2",t:"u2l18",q:"A pipeline change log shows an unreviewed dataset from an outside contributor merged two days before one class's accuracy collapsed. What is the attack, and the compensating control?",a:["Overreliance; awareness training for the data science team","Model theft; rate limiting on the public model API","Prompt injection; a prompt firewall on the AI gateway","Data poisoning; data integrity controls"],c:3,e:"Bad data entering training is data poisoning. Provenance, review, and hashing of datasets are the data integrity controls that answer it."},
-{id:"u2l18-3",t:"u2l18",q:"Which of the eight compensating controls the objectives name is the BEST first answer to floods of near-identical queries aimed at copying a model?",a:["Rate limiting","Encryption","Prompt templates","Model guardrails"],c:0,e:"Extraction needs volume. Rate limiting, with quotas and access review, directly limits it. Encryption protects stored weights, not the API."},
+{id:"u2l18-3",t:"u2l18",q:"Which compensating control is the BEST first answer to floods of near-identical queries aimed at copying a model?",a:["Rate limiting","Encryption","Prompt templates","Model guardrails"],c:0,e:"Extraction needs volume. Rate limiting, with quotas and access review, directly limits it. Encryption protects stored weights, not the API."},
 {id:"u2l18-4",t:"u2l18",q:"A model registry shows a production model's weights file changed outside the normal pipeline, with no approval record. What does this evidence point to, and what control fits?",a:["Overreliance; awareness training for the data science team members","Model poisoning; access controls and integrity checks on artifacts","Model denial of service; token limits at the gateway for every user","Sensitive information disclosure; output redaction for secret patterns"],c:1,e:"Unauthorized changes to model artifacts are model poisoning. Access control on the registry and integrity checks such as hashes and signatures answer it."},
 {id:"u2l18-5",t:"u2l18",q:"Two answers both seem to help against an indirect injection that arrived through retrieved documents: tuning the prompt firewall, or fencing retrieved text in the prompt template. Which is BEST, and why?",a:["Both are equal, so the cheaper one is always the correct exam answer","Prompt firewall tuning, because firewalls inspect every retrieved document","Template fencing, because it acts on the retrieved text the firewall never sees","Neither; the only answer to indirect injection is retraining the model"],c:2,e:"Choose the control that acts where the attack enters. The prompt firewall screens the user's message, while retrieved text arrives after it, so template fencing is closer to the attack."}
 );

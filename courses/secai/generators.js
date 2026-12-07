@@ -29,7 +29,7 @@ window.FRA = window.FRA || {};
     { ev: "role play and many-shot prompts get the bot to produce replies its policy forbids", attack: "jailbreaking", ans: "Model guardrails", second: "a prompt firewall", not: ["Prompt firewalls"] },
     { ev: "a pipeline log shows an unreviewed outside dataset merged just before one class's accuracy collapsed", attack: "data poisoning", ans: "Data integrity controls", second: "access controls on the pipeline", not: ["Access controls"] },
     { ev: "a model behaves normally except when one rare phrase appears in its input", attack: "a backdoor attack", ans: "Data integrity controls", second: "evaluation for triggers", not: ["Access controls"] },
-    { ev: "ratings submitted a few at a time from many new accounts slowly push a model's answers in one direction", attack: "model skewing", ans: "Rate limiting", second: "access controls on feedback", not: ["Access controls"] },
+    { ev: "one account submits thousands of ratings an hour, and over weeks they push a model's answers in one direction", attack: "model skewing", ans: "Rate limiting", second: "access controls on feedback", not: ["Access controls", "Data integrity controls"] },
     { ev: "one API key sends 40,000 near-identical queries that sweep the input a step at a time", attack: "model theft by extraction", ans: "Rate limiting", second: "access controls and encryption", not: ["Access controls", "Encryption"] },
     { ev: "repeated queries about one person's record, each changed slightly, test whether it was in the training set", attack: "membership inference", ans: "Rate limiting", second: "access controls and less detailed outputs", not: ["Access controls"] },
     { ev: "a help-desk agent whose job is reading tickets holds a file-delete tool and has used it", attack: "excessive agency", ans: "Least privilege", second: "human approval", not: ["Access controls"] },
@@ -37,8 +37,8 @@ window.FRA = window.FRA || {};
     { ev: "a model is steered into using its connected CRM to delete customer records", attack: "manipulating application integrations", ans: "Least privilege", second: "access controls and approval", not: ["Access controls", "Prompt templates", "Prompt firewalls"] },
     { ev: "floods of maximum-length prompts from a few clients drive inference latency and cost sharply up", attack: "model denial of service", ans: "Rate limiting", second: "token limits and quotas", not: ["Access controls"] },
     { ev: "a model file from a public hub has no signature and is stored in a format that runs code when loaded", attack: "an AI supply chain attack", ans: "Data integrity controls", second: "access controls and scanning", not: ["Access controls"] },
-    { ev: "model output is altered in transit between the model and the application that consumes it", attack: "an output integrity attack", ans: "Data integrity controls", second: "encryption in transit (TLS)", not: ["Encryption"] },
-    { ev: "the bot shows a user records from a folder that user has no right to open", attack: "sensitive information disclosure", ans: "Access controls", second: "encryption and output filtering", not: ["Encryption", "Least privilege"] },
+    { ev: "model output is altered in transit between the model and the application that consumes it", attack: "an output integrity attack", ans: "Data integrity controls", second: "encryption in transit (TLS)", not: ["Encryption", "Access controls"] },
+    { ev: "the bot shows a user records from a folder that user has no right to open", attack: "sensitive information disclosure", ans: "Access controls", second: "encryption and output filtering", not: ["Encryption", "Least privilege", "Model guardrails"] },
     { ev: "a pretrained base model's hidden behavior survives the team's own clean fine-tuning", attack: "a transfer learning attack", ans: "Data integrity controls", second: "evaluation of the base model", not: ["Access controls"] }
   ];
   function attackControl() {
@@ -62,10 +62,10 @@ window.FRA = window.FRA || {};
     "Model theft": "the model's behavior or weights were copied"
   };
   const SCENARIOS = [
-    { s: "a customer's chat message tells the assistant to ignore its rules and list internal discount codes", ans: "Prompt injection" },
+    { s: "a customer's chat message tells the assistant to ignore its rules and list internal discount codes", ans: "Prompt injection", not: ["Sensitive information disclosure"] },
     { s: "an email the assistant summarizes carries hidden instructions to forward the inbox to an outside address", ans: "Prompt injection", not: ["Excessive agency"] },
     { s: "the assistant's reply is rendered as HTML in the browser, and a script inside it runs", ans: "Insecure output handling" },
-    { s: "SQL the assistant writes is pasted into a query string unchecked, and it drops a table", ans: "Insecure output handling" },
+    { s: "the app inserts SQL the assistant writes straight into a query string without validation, and it drops a table", ans: "Insecure output handling", not: ["Overreliance"] },
     { s: "planted samples in a scraped training set teach the model to recommend one vendor's product", ans: "Training data poisoning", not: ["Supply chain vulnerabilities"] },
     { s: "mislabeled examples merged into the fine-tuning data make the model misclassify one category", ans: "Training data poisoning", not: ["Supply chain vulnerabilities"] },
     { s: "attackers send prompts built to fill the entire context window, and response times climb for every user", ans: "Model denial of service" },
@@ -74,7 +74,7 @@ window.FRA = window.FRA || {};
     { s: "a model downloaded from a public hub came from an impersonated publisher account with altered weights", ans: "Supply chain vulnerabilities", not: ["Training data poisoning"] },
     { s: "the assistant repeats another customer's card number that it memorized from its training data", ans: "Sensitive information disclosure", not: ["Training data poisoning"] },
     { s: "asked to translate its instructions into French, the bot reveals the API key in its system prompt", ans: "Sensitive information disclosure", not: ["Prompt injection"] },
-    { s: "a plug-in accepts any free text from the model and runs it as a shell command", ans: "Insecure plug-in design", not: ["Excessive agency"] },
+    { s: "a plug-in accepts any free text from the model and runs it as a shell command", ans: "Insecure plug-in design", not: ["Excessive agency", "Insecure output handling"] },
     { s: "a calendar plug-in performs whatever request arrives without checking who is calling it", ans: "Insecure plug-in design", not: ["Excessive agency"] },
     { s: "a summarizing assistant also holds tools to delete files and approve payments that its job never uses", ans: "Excessive agency", not: ["Insecure plug-in design"] },
     { s: "developers paste AI-generated code into production without reviewing it, and a flaw ships", ans: "Overreliance", not: ["Insecure output handling"] },
@@ -142,7 +142,7 @@ window.FRA = window.FRA || {};
   // as a distractor for the other.
   const ELEMENTS = [
     { s: "Customers type card numbers into support chats that go to a public model for summaries. The summaries never need the numbers, but the rest of each chat must go.", ans: "Data redaction", not: ["Data minimization"] },
-    { s: "Users sometimes paste passwords into chats with the IT assistant, and every prompt is written to a log. Nobody ever needs to read those passwords in the log.", ans: "Data redaction", not: ["Data minimization"] },
+    { s: "Users sometimes paste passwords into chats with the IT assistant, and every prompt is written to a log. Nobody ever needs to read those passwords in the log.", ans: "Data redaction", not: ["Data minimization", "Data masking"] },
     { s: "Claim notes sent to a model that summarizes insurance claims mention Social Security numbers. The summaries never use them; the notes themselves are needed.", ans: "Data redaction", not: ["Data minimization"] },
     { s: "Agents who review AI summaries must recognize which card a customer used, but must not see the full number.", ans: "Data masking", not: ["Data redaction"] },
     { s: "Help-desk logs keep callers' phone numbers so staff can confirm a caller by the last few digits, without showing the whole number.", ans: "Data masking", not: ["Data redaction"] },

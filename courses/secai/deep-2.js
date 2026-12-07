@@ -245,7 +245,7 @@ Problem present in the downloaded base model             transfer learning attac
 \`\`\`
 
 ## Response steps
-Preserve the model, the dataset, and the pipeline logs as evidence. Roll back to the last known-good model. Identify and remove the poisoned samples using lineage. Retrain, re-evaluate with targeted tests, and tighten the intake process that let the data in.
+Confirm the problem on a clean, independent test set, including targeted tests for the suspected trigger. Roll back to the last known-good model, keeping the bad version in the registry rather than deleting it. Preserve that model, the dataset, and the pipeline logs as evidence. Identify and remove the poisoned samples using lineage. Retrain, re-evaluate with targeted tests, and tighten the intake process that let the data in.
 
 > Exam tip: data integrity controls (provenance, verification, hashing, access control on data) are the compensating control for poisoning, backdoors, bias introduction, and transfer learning attacks.`,
 

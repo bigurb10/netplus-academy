@@ -199,7 +199,7 @@ FRA.pbqs["ai-owasp-category"] = {
 FRA.pbqs["ai-poisoning-response"] = {
   id: "ai-poisoning-response", title: "Respond to a suspected poisoned model", domain: 2, lesson: "u2l14",
   scenario: {
-    text: "The phishing classifier was retrained on Tuesday as v14. By Thursday, every email from one sender domain scores clean, while overall accuracy looks normal. The change log shows a feedback dataset from an outside partner merged Monday with no review. The model registry keeps every version with its dataset hash, so rolling back deletes nothing. The team's first priority is to stop the bad model from scoring live mail."
+    text: "The phishing classifier was retrained on Tuesday as v14. By Thursday, every email from one sender domain scores clean, while overall accuracy looks normal. The change log shows a feedback dataset from an outside partner merged Monday with no review. The model registry keeps every version with its dataset hash, so rolling back deletes nothing. Once the problem is confirmed, the team's priority is to stop the bad model from scoring live mail."
   },
   tasks: [
     { id: "steps", kind: "order", prompt: "Put the response in order.", items: [

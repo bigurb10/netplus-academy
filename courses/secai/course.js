@@ -9,8 +9,8 @@ FRA.course = {
   exam: { vendor: "CompTIA", title: "CompTIA SecAI+", code: "CY0-001", questions: 60, minutes: 60, passPct: 67 },
   description: "Self-paced CompTIA SecAI+ (CY0-001) exam prep with AI security labs, PBQs, adaptive training, and practice exams.",
   seo: {
-    title: "CompTIA SecAI+ Study Guide and Practice Tests | SecAI Academy",
-    h1: "CompTIA SecAI+ (CY0-001) Study Guide and Practice Tests",
+    title: "CompTIA SecAI+ CY0-001 Practice Tests and Study Guide | SecAI Academy",
+    h1: "CompTIA SecAI+ (CY0-001) Practice Tests and Study Guide",
     intro: "SecAI Academy is a free SecAI+ study guide and practice-test course for the CompTIA SecAI+ CY0-001 exam. Forty-four lessons follow the exam's four domains: AI concepts, securing AI systems, AI-assisted security, and AI governance, risk, and compliance. Six hands-on labs let you inject a prompt, leak a system prompt, rein in an over-powered agent, test guardrails, and tune an AI gateway, all on screen, and ten PBQs rehearse the exam's performance-based questions. A printable cheat sheet collects the attack names, controls, and frameworks, and every CY0-001 practice test is built from the domain weights. If you want an AI security certification or LLM security training that maps to a real exam, this course teaches each topic the way SecAI+ exam questions ask about it, free while the site launches.",
     phrases: ["SecAI+ study guide", "CY0-001 practice test", "SecAI+ exam questions", "AI security certification", "LLM security training"],
     pbqPhrases: ["SecAI+ PBQs", "CY0-001 performance-based questions", "SecAI+ PBQ practice"],

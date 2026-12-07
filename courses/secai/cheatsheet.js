@@ -139,7 +139,7 @@ FRA.cheatsheet = {
           ["RAG and embedding weaknesses (new in 2025)", "LLM08 Vector and Embedding Weaknesses", "Poisoned, leaky, or badly scoped vector stores"],
           ["Overreliance", "LLM09 Misinformation", "People trust confident but false output without checking"],
           ["Model denial of service", "LLM10 Unbounded Consumption", "Resource-heavy or flooding requests that exhaust compute or budget"],
-          ["Insecure plug-in design", "Folded into LLM06 Excessive Agency and LLM03 Supply Chain", "Plug-ins that accept free text, lack auth, or run with broad rights"],
+          ["Insecure plug-in design", "Folded into LLM06 Excessive Agency", "Plug-ins that accept free text, lack auth, or run with broad rights"],
           ["Model theft", "Folded into LLM10 Unbounded Consumption", "Copying the model by mass querying or stealing weights"]
         ] },
         { type: "table", cols: ["ML Security Top 10", "Meaning"], rows: [
