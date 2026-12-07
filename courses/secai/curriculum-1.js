@@ -150,6 +150,8 @@ Data balancing      evens out how often each class appears      reduces bias aga
 \`\`\`
 **Provenance** answers "where did this come from and who supplied it." **Lineage** answers "what happened to it on the way here." You need both to investigate a model that suddenly misbehaves.
 
+Quality also means **completeness** and **consistency**: no missing fields or gaps in time, and the same value recorded the same way everywhere. A dataset with whole months missing, or with "high", "High priority", and "3" all meaning the same urgency, teaches the model a distorted picture.
+
 ## Data types
 - **Structured data**: fixed columns, like database tables. Easy to classify and mask field by field.
 - **Semi-structured data**: JSON, XML, and log lines with keys but a flexible shape. Secrets hide in free-text fields.
@@ -218,7 +220,7 @@ Stage                            Security task
 8 Monitoring and maintenance     drift, abuse, cost, prompt and response monitoring
 9 Feedback and iteration         feed findings back; re-test after every change
 \`\`\`
-The **business use case** comes first: a project that is not aligned with corporate objectives, or that does not need AI at all, is pure risk. **Data collection** asks whether each source is trustworthy and authentic. **Model development or selection** includes choosing a third-party model, which is a supply chain decision. **Model evaluation** happens before release; **validation** confirms the deployed system in its real environment still behaves the same way.
+The **business use case** comes first: a project that is not aligned with corporate objectives, or that does not need AI at all, is pure risk. **Data collection** asks whether each source is trustworthy and authentic, and whether you may lawfully use it: people's **consent** or another legal basis for personal data, and license terms for anything scraped or bought. **Model development or selection** includes choosing a third-party model, which is a supply chain decision. **Model evaluation** happens before release; **validation** confirms the deployed system in its real environment still behaves the same way.
 
 ## Human-centric AI design
 Three principles keep people in control:

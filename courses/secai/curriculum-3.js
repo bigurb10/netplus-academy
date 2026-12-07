@@ -551,7 +551,7 @@ Autonomous systems                     agent takes a harmful action unsupervised
 \`\`\`
 
 ## Introduction of bias
-Bias enters through unbalanced or historical data, proxy features (a ZIP code standing in for ethnicity), labels that reflect past human bias, and feedback loops. It creates legal, ethical, and reputational exposure. Test outcomes across groups before release and on a schedule after.
+Bias enters through unbalanced or historical data, proxy features (a ZIP code standing in for ethnicity), labels that reflect past human bias, and feedback loops. It creates legal, ethical, and reputational exposure. Train on **diverse data** that represents everyone the system affects, and **test across subgroups** (by age band, region, language, or other relevant group) before release and on a schedule after. A model can score well overall while failing one subgroup badly.
 
 ## Accidental data leakage
 Most AI data loss is not an attack. It is a well-meaning employee pasting a spreadsheet into a public tool that may retain it. Controls: sanctioned alternatives, classification-aware DLP, and training.

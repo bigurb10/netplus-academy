@@ -67,7 +67,7 @@ Data minimization            collect and send only what the task needs   send th
 - **Anonymization** fits datasets for training or analytics where individuals do not matter.
 
 ## The re-identification trap
-Removing names is not anonymization. A ZIP code, birth date, and sex together identify many people. Rare diagnoses, job titles, or free-text details can do the same. True anonymization also generalizes or removes quasi-identifiers and is checked against the rest of the data.
+Removing names is not anonymization. A ZIP code, birth date, and sex together identify many people. Rare diagnoses, job titles, or free-text details can do the same. True anonymization also generalizes or removes quasi-identifiers and is checked against the rest of the data. **Pseudonymization** is the weaker cousin: identifiers are swapped for tokens, but a key that maps tokens back to people is kept somewhere. It lowers exposure, yet anyone holding the key can reverse it, so pseudonymized data is still personal data. Random IDs count as anonymization only when no such key is kept.
 
 ## Where to apply them
 Apply data safety controls at three points: before data enters a training set, before a prompt leaves your network, and before a prompt or response is written to a log. The same transcript may need different treatment at each point.

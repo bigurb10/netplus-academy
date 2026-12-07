@@ -19,7 +19,7 @@ FRA.course = {
       { q: "How many questions are on the SecAI+ exam?", a: "At most 60 questions in 60 minutes, a mix of multiple choice and performance-based questions." },
       { q: "What is the SecAI+ passing score?", a: "600 on a scale of 100 to 900. This course's official-format test asks for 67 percent, that score divided by 900." },
       { q: "When did SecAI+ launch, and how long will CY0-001 run?", a: "CompTIA launched SecAI+ (exam CY0-001) on February 17, 2026, and estimates the exam will retire about three years after launch. It is offered in English and Japanese." },
-      { q: "Who should take SecAI+?", a: "CompTIA recommends 3 to 4 years in IT and at least 2 years of hands-on cybersecurity, with Security+, CySA+, PenTest+, or equivalent knowledge. No certification is required before you sit the exam." },
+      { q: "Who should take SecAI+?", a: "CompTIA recommends 3 to 4 years in IT and about 2 years of hands-on cybersecurity, with Security+, CySA+, PenTest+, or equivalent knowledge. No certification is required before you sit the exam." },
       { q: "What does SecAI+ cover?", a: "Four domains: basic AI concepts related to cybersecurity (17 percent), securing AI systems (40 percent), AI-assisted security (24 percent), and AI governance, risk, and compliance (19 percent)." },
       { q: "Do the labs need an AI account?", a: "No. Every lab runs on screen with scripted replies, so nothing is sent to a real model and nothing costs money." },
       { q: "Is this course from CompTIA?", a: "No. SecAI Academy is an independent course and is not affiliated with or endorsed by CompTIA. Its lessons and questions are original and never reproduce exam content." },

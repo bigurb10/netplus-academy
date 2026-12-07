@@ -515,7 +515,7 @@ FRA.course = {
       { q: "How many questions are on the SecAI+ exam?", a: "At most 60 questions in 60 minutes, a mix of multiple choice and performance-based questions." },
       { q: "What is the SecAI+ passing score?", a: "600 on a scale of 100 to 900. This course's official-format test asks for 67 percent, that score divided by 900." },
       { q: "When did SecAI+ launch, and how long will CY0-001 run?", a: "CompTIA launched SecAI+ (exam CY0-001) on February 17, 2026, and estimates the exam will retire about three years after launch. It is offered in English and Japanese." },
-      { q: "Who should take SecAI+?", a: "CompTIA recommends 3 to 4 years in IT and at least 2 years of hands-on cybersecurity, with Security+, CySA+, PenTest+, or equivalent knowledge. No certification is required before you sit the exam." },
+      { q: "Who should take SecAI+?", a: "CompTIA recommends 3 to 4 years in IT and about 2 years of hands-on cybersecurity, with Security+, CySA+, PenTest+, or equivalent knowledge. No certification is required before you sit the exam." },
       { q: "What does SecAI+ cover?", a: "Four domains: basic AI concepts related to cybersecurity (17 percent), securing AI systems (40 percent), AI-assisted security (24 percent), and AI governance, risk, and compliance (19 percent)." },
       { q: "Do the labs need an AI account?", a: "No. Every lab runs on screen with scripted replies, so nothing is sent to a real model and nothing costs money." },
       { q: "Is this course from CompTIA?", a: "No. SecAI Academy is an independent course and is not affiliated with or endorsed by CompTIA. Its lessons and questions are original and never reproduce exam content." },
@@ -1260,6 +1260,8 @@ Data balancing      evens out how often each class appears      reduces bias aga
 \`\`\`
 **Provenance** answers "where did this come from and who supplied it." **Lineage** answers "what happened to it on the way here." You need both to investigate a model that suddenly misbehaves.
 
+Quality also means **completeness** and **consistency**: no missing fields or gaps in time, and the same value recorded the same way everywhere. A dataset with whole months missing, or with "high", "High priority", and "3" all meaning the same urgency, teaches the model a distorted picture.
+
 ## Data types
 - **Structured data**: fixed columns, like database tables. Easy to classify and mask field by field.
 - **Semi-structured data**: JSON, XML, and log lines with keys but a flexible shape. Secrets hide in free-text fields.
@@ -1328,7 +1330,7 @@ Stage                            Security task
 8 Monitoring and maintenance     drift, abuse, cost, prompt and response monitoring
 9 Feedback and iteration         feed findings back; re-test after every change
 \`\`\`
-The **business use case** comes first: a project that is not aligned with corporate objectives, or that does not need AI at all, is pure risk. **Data collection** asks whether each source is trustworthy and authentic. **Model development or selection** includes choosing a third-party model, which is a supply chain decision. **Model evaluation** happens before release; **validation** confirms the deployed system in its real environment still behaves the same way.
+The **business use case** comes first: a project that is not aligned with corporate objectives, or that does not need AI at all, is pure risk. **Data collection** asks whether each source is trustworthy and authentic, and whether you may lawfully use it: people's **consent** or another legal basis for personal data, and license terms for anything scraped or bought. **Model development or selection** includes choosing a third-party model, which is a supply chain decision. **Model evaluation** happens before release; **validation** confirms the deployed system in its real environment still behaves the same way.
 
 ## Human-centric AI design
 Three principles keep people in control:
@@ -1727,7 +1729,7 @@ Data minimization            collect and send only what the task needs   send th
 - **Anonymization** fits datasets for training or analytics where individuals do not matter.
 
 ## The re-identification trap
-Removing names is not anonymization. A ZIP code, birth date, and sex together identify many people. Rare diagnoses, job titles, or free-text details can do the same. True anonymization also generalizes or removes quasi-identifiers and is checked against the rest of the data.
+Removing names is not anonymization. A ZIP code, birth date, and sex together identify many people. Rare diagnoses, job titles, or free-text details can do the same. True anonymization also generalizes or removes quasi-identifiers and is checked against the rest of the data. **Pseudonymization** is the weaker cousin: identifiers are swapped for tokens, but a key that maps tokens back to people is kept somewhere. It lowers exposure, yet anyone holding the key can reverse it, so pseudonymized data is still personal data. Random IDs count as anonymization only when no such key is kept.
 
 ## Where to apply them
 Apply data safety controls at three points: before data enters a training set, before a prompt leaves your network, and before a prompt or response is written to a log. The same transcript may need different treatment at each point.
@@ -2594,7 +2596,7 @@ Autonomous systems                     agent takes a harmful action unsupervised
 \`\`\`
 
 ## Introduction of bias
-Bias enters through unbalanced or historical data, proxy features (a ZIP code standing in for ethnicity), labels that reflect past human bias, and feedback loops. It creates legal, ethical, and reputational exposure. Test outcomes across groups before release and on a schedule after.
+Bias enters through unbalanced or historical data, proxy features (a ZIP code standing in for ethnicity), labels that reflect past human bias, and feedback loops. It creates legal, ethical, and reputational exposure. Train on **diverse data** that represents everyone the system affects, and **test across subgroups** (by age band, region, language, or other relevant group) before release and on a schedule after. A model can score well overall while failing one subgroup badly.
 
 ## Accidental data leakage
 Most AI data loss is not an attack. It is a well-meaning employee pasting a spreadsheet into a public tool that may retain it. Controls: sanctioned alternatives, classification-aware DLP, and training.

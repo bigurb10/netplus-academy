@@ -1393,3 +1393,29 @@ Record in Status: the merge commit, the backup file name `go-live.sh` printed, t
 - Spec section 5 site: Task 9. Section 6 tests: Tasks 1 and 9. Section 7 order: Tasks 0 to 11. Section 8 coverage: Task 10.
 
 ## Status
+
+- Tasks 0 to 9 done on branch `secai-academy` (ledger in `.superpowers/sdd/progress.md`). Cheat sheet PDF: 16 pages.
+- Deviations: `ai-act-tiers` is a 4-to-4 match plus a high-risk multiselect and a reach choice (a match slot holds one item). Six PBQs gained tasks because `engine/app.js` requires 3 to 6 per PBQ (c0928ed). Chat bubble text color and gateway readout size fixed in `engine/styles.css` (3e26877).
+
+### Task 10 coverage (`scripts/termcheck_secai.py`)
+- CHECK 2: 259 objective bullets, 0 true misses. 23 differ only in wording with every word present (expanded acronym names, slashes, heading words); each hand-checked against its objective's lesson.
+- CHECK 3: 56 objective acronyms, 0 without a glossary key.
+- CHECK 4: 10 OWASP 2025 names, 0 misses.
+- CHECK 1: 268 study-guide section titles, 17 with an absent word, all covered in substance (verb forms such as Controlling, Ensure, Implement; a stemming quirk on Responses). Taught during triage: pseudonymization (u2l10), consent and legal basis at data collection (u1l7), completeness and consistency in data quality (u1l5), diverse data and testing across subgroups (u4l4). Out of scope: none.
+
+### Exam facts checked
+| Fact | Value | Source |
+|---|---|---|
+| Exam code, version | CY0-001 V1 | objectives.txt |
+| Questions | maximum of 60, multiple choice and performance-based | objectives.txt |
+| Length | 60 minutes | objectives.txt |
+| Passing score | 600 on 100 to 900 | objectives.txt |
+| Recommended experience | 3 to 4 years IT, about 2 years hands-on cybersecurity (FAQ said "at least"; fixed) | objectives.txt |
+| Domain weights | 17 / 40 / 24 / 19 | objectives.txt |
+| Launch, languages, retirement, recommended certs | Feb 17 2026; English and Japanese; about 3 years after launch; Security+, CySA+, PenTest+ | comptia.org, 2025-11-25 |
+| OWASP 2025 list | LLM01 to LLM10 names | owasp-llm-top10.txt line 3 |
+| ISO/IEC 22989, 23894 | concepts and terminology; AI risk management on ISO 31000 | study-guide.txt 9718, 9722 |
+| NIST AI RMF | voluntary; Govern, Map, Measure, Manage | study-guide.txt 9732 to 9752 |
+| EU AI Act tiers | social scoring unacceptable; high-risk conformity assessment; chatbots limited | study-guide.txt 1288, 11082, 11085 |
+| ISO/IEC 42001 | certifiable AI management system standard | NOT in the study guide (it says AI management system drafts are "moving toward publication"); kept because 42001 was published in December 2023; flagged for Blake |
+- Other dated hits: "2024" in a lab scenario (fiction), "99 percent" in a vendor claim being questioned (fiction). No fines or article numbers in the pack.
