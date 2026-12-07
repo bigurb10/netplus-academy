@@ -1419,3 +1419,11 @@ Record in Status: the merge commit, the backup file name `go-live.sh` printed, t
 | EU AI Act tiers | social scoring unacceptable; high-risk conformity assessment; chatbots limited | study-guide.txt 1288, 11082, 11085 |
 | ISO/IEC 42001 | certifiable AI management system standard | NOT in the study guide (it says AI management system drafts are "moving toward publication"); kept because 42001 was published in December 2023; flagged for Blake |
 - Other dated hits: "2024" in a lab scenario (fiction), "99 percent" in a vendor claim being questioned (fiction). No fines or article numbers in the pack.
+
+### Task 11: shipped 2026-12-07
+- Review: 0 wrong keys across 220 questions, 6 labs, 10 PBQs; engine panels correct; 11 findings fixed in c9fc8e5.
+- Merge commit 5559248 on main; npm test exit 0 on main.
+- Deployed: stage.sh (1158 files), go-live.sh, backup /root/fra-backup-20261207-1452.tgz; cheat sheet PDF copied to /var/www/fieldready/secai/cheatsheet.pdf (894,552 bytes, 16 pages).
+- Live checks: 200 on /, /secai/, /secai/app/, /secai/lessons/, /secai/practice-test/, /secai/cheatsheet/, /secai/flashcards/, /secai/pbq/, /secai/cheatsheet.pdf, /sitemap.xml; catalog links secai/; app carries compute.gateway, all six labs, and the chat bubble fix; 21 secai URLs in the sitemap; other courses' apps still 200.
+- Pushed to origin/main.
+- Blake: resubmit /sitemap.xml in Search Console.
