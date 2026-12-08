@@ -532,8 +532,18 @@ function pickPractice(m, n) {
   return out;
 }
 
-function practicePage(m, R, origin) {
-  const c = m.c; const items = pickPractice(m, 20); const letters = 'ABCD';
+// The Question fields Google's practice-problem report asks for beyond the required ones: the exam and
+// domain the question aligns with, the lesson it assesses, an adult audience, and HTML-encoded text.
+function quizQuestion(c, lesson) {
+  const dom = lesson && (c.domains || []).find(d => d.id === lesson.domain);
+  return {
+    '@type': 'Question', learningResourceType: 'Practice problem', encodingFormat: 'text/html', typicalAgeRange: '18-',
+    educationalAlignment: { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', educationalFramework: examName(c) || c.name, targetName: dom ? dom.name : (examName(c) || c.name) },
+    assesses: lesson ? lesson.title : (examName(c) || c.name)
+  };
+}
+
+function practicePage(m, R, origin) {  const c = m.c; const items = pickPractice(m, 20); const letters = 'ABCD';
   const h1 = `${examName(c) || c.name} Practice Test: ${items.length} Free Questions with Answers`;
   const description = shorten(`${items.length} free ${examName(c) || c.name} practice questions with answers and explanations, drawn from the ${m.questions.length}-question bank behind ${c.name}. Try them, then start the free course.`, DESC_MAX);
   const crumbList = [{ name: 'Courses', href: '/' }, { name: c.name, href: m.urls.landing }, { name: 'Practice test', href: m.urls.practice }];
@@ -559,7 +569,9 @@ function practicePage(m, R, origin) {
         '@context': 'https://schema.org', '@type': 'Quiz',
         name: h1, description, url: origin + m.urls.practice, inLanguage: 'en', isAccessibleForFree: true,
         about: { '@type': 'Thing', name: examName(c) || c.name }, educationalLevel: 'Beginner', provider: org(),
-        hasPart: items.map(q => ({ '@type': 'Question', name: R.plain(q.q), eduQuestionType: 'Multiple choice', learningResourceType: 'Practice problem', text: R.plain(q.q), suggestedAnswer: q.a.filter((o, i) => i !== q.c).map(o => ({ '@type': 'Answer', text: R.plain(o) })), acceptedAnswer: { '@type': 'Answer', text: R.plain(q.a[q.c]) } }))
+        hasPart: items.map(q => Object.assign(quizQuestion(c, q.lesson), { name: R.plain(q.q), eduQuestionType: 'Multiple choice', text: R.plain(q.q),
+          suggestedAnswer: q.a.map((o, i) => ({ o, i })).filter(x => x.i !== q.c).map(x => ({ '@type': 'Answer', position: x.i, encodingFormat: 'text/html', text: R.plain(x.o) })),
+          acceptedAnswer: { '@type': 'Answer', position: q.c, encodingFormat: 'text/html', text: R.plain(q.a[q.c]), answerExplanation: { '@type': 'Comment', text: R.plain(q.e) }, comment: { '@type': 'Comment', text: R.plain(q.e) } } }))
       },
       breadcrumbLd(origin, crumbList)
     ],
@@ -610,7 +622,8 @@ function pbqPage(m, R, origin) {
     nav: nav(m, m.urls.pbq),
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'Quiz', name: h1, description, url: origin + m.urls.pbq, inLanguage: 'en', isAccessibleForFree: true, about: { '@type': 'Thing', name: examName(c) || c.name }, educationalLevel: 'Intermediate', provider: org(),
-        hasPart: ids.flatMap(id => m.pbqs[id].tasks.map(t => ({ '@type': 'Question', name: R.plain(t.prompt), eduQuestionType: 'Performance-based', learningResourceType: 'Practice problem', text: R.plain(t.prompt), acceptedAnswer: { '@type': 'Answer', text: P.expectedText(t) } }))) },
+        hasPart: ids.flatMap(id => { const p = m.pbqs[id]; return p.tasks.map(t => Object.assign(quizQuestion(c, m.lessons.find(x => x.id === p.lesson)), { name: R.plain(t.prompt), eduQuestionType: 'Performance-based', text: R.plain(t.prompt),
+          acceptedAnswer: { '@type': 'Answer', position: 0, encodingFormat: 'text/html', text: P.expectedText(t), answerExplanation: { '@type': 'Comment', text: R.plain((p.why || {})[t.id] || '') }, comment: { '@type': 'Comment', text: R.plain((p.why || {})[t.id] || '') } } })); }) },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
       breadcrumbLd(origin, crumbList)
     ],
